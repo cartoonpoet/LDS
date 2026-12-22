@@ -13,9 +13,9 @@ export const root = recipe({
   base: {
     boxSizing: "border-box",
     display: "flex",
-    gap: themeVars.spacing.x3,
-    padding: `${themeVars.spacing.x3} ${themeVars.spacing.x4}`,
-    borderRadius: themeVars.radius.md,
+    gap: themeVars.space[12],
+    padding: `${themeVars.space[12]} ${themeVars.space[16]}`,
+    borderRadius: themeVars.radius[6],
     border: "1px solid transparent",
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeMd,
@@ -69,7 +69,7 @@ export const icon = recipe({
 export const body = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   minWidth: 0,
 });
 

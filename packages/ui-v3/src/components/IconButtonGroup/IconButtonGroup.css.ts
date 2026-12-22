@@ -12,7 +12,7 @@ export const root = recipe({
   variants: {
     variant: {
       fill: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         overflow: "hidden",
       },
       outline: {},
@@ -66,12 +66,12 @@ export const item = recipe({
         selectors: {
           "&:first-child": {
             marginLeft: 0,
-            borderTopLeftRadius: themeVars.radius.sm,
-            borderBottomLeftRadius: themeVars.radius.sm,
+            borderTopLeftRadius: themeVars.radius[4],
+            borderBottomLeftRadius: themeVars.radius[4],
           },
           "&:last-child": {
-            borderTopRightRadius: themeVars.radius.sm,
-            borderBottomRightRadius: themeVars.radius.sm,
+            borderTopRightRadius: themeVars.radius[4],
+            borderBottomRightRadius: themeVars.radius[4],
           },
           "&:hover:not([data-active='true'])": {
             backgroundColor: action.primary.subtle,

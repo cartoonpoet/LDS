@@ -11,22 +11,22 @@ describe("Box", () => {
   });
 
   it("applies p as inline padding token", () => {
-    const { container } = render(<Box p="x4">x</Box>);
-    expect((container.firstChild as HTMLElement).style.padding).toBe(themeVars.spacing.x4);
+    const { container } = render(<Box p={16}>x</Box>);
+    expect((container.firstChild as HTMLElement).style.padding).toBe(themeVars.space[16]);
   });
 
   it("px/py override p on their axis", () => {
-    const { container } = render(<Box p="x2" px="x6" py="x1">x</Box>);
+    const { container } = render(<Box p={8} px={24} py={4}>x</Box>);
     const el = container.firstChild as HTMLElement;
-    expect(el.style.paddingLeft).toBe(themeVars.spacing.x6);
-    expect(el.style.paddingRight).toBe(themeVars.spacing.x6);
-    expect(el.style.paddingTop).toBe(themeVars.spacing.x1);
-    expect(el.style.paddingBottom).toBe(themeVars.spacing.x1);
+    expect(el.style.paddingLeft).toBe(themeVars.space[24]);
+    expect(el.style.paddingRight).toBe(themeVars.space[24]);
+    expect(el.style.paddingTop).toBe(themeVars.space[4]);
+    expect(el.style.paddingBottom).toBe(themeVars.space[4]);
   });
 
   it("applies radius as inline borderRadius token", () => {
-    const { container } = render(<Box radius="md">x</Box>);
-    expect((container.firstChild as HTMLElement).style.borderRadius).toBe(themeVars.radius.md);
+    const { container } = render(<Box radius={6}>x</Box>);
+    expect((container.firstChild as HTMLElement).style.borderRadius).toBe(themeVars.radius[6]);
   });
 
   it("sets no padding/radius styles when props omitted", () => {
@@ -56,12 +56,12 @@ describe("Box", () => {
 
   it("merges custom className and style", () => {
     const { container } = render(
-      <Box p="x2" className="extra" style={{ width: "100px" }}>x</Box>
+      <Box p={8} className="extra" style={{ width: "100px" }}>x</Box>
     );
     const el = container.firstChild as HTMLElement;
     expect(el.className).toContain("extra");
     expect(el.style.width).toBe("100px");
-    expect(el.style.padding).toBe(themeVars.spacing.x2);
+    expect(el.style.padding).toBe(themeVars.space[8]);
   });
 
   it("forwards native attributes", () => {

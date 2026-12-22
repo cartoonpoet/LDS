@@ -35,26 +35,26 @@ export const FOUNDATIONS: FoundationEntry[] = [
   {
     slug: "spacing",
     name: "Spacing",
-    token: "spacing.x4",
-    desc: "themeVars.spacing.x1~x6 — 4px에서 24px까지의 간격 스케일이에요.",
+    token: "space/16",
+    desc: "themeVars.space[N] — Figma space/0~48 간격 스케일이에요.",
     paras: [
-      "모든 간격은 spacingScale에서 나와요. x1(4px)부터 x6(24px)까지 여섯 단계만 사용해요.",
+      "모든 간격은 Figma space/N 변수와 같은 0·2·4·6·8·12·16·20·24·32·40·48px 단계만 사용해요.",
       "관련 있는 것은 가깝게, 다른 것은 멀게 — 간격 자체가 정보 구조예요."
     ],
     showcaseTitle: "Spacing Scale",
-    showcaseHtml: `<div class="fd-spacing-scale"><div class="row"><span class="nm">x1 · 4</span><i style="width:16px"></i></div><div class="row"><span class="nm">x2 · 8</span><i style="width:32px"></i></div><div class="row"><span class="nm">x3 · 12</span><i style="width:48px"></i></div><div class="row"><span class="nm">x4 · 16</span><i style="width:64px"></i></div><div class="row"><span class="nm">x5 · 20</span><i style="width:80px"></i></div><div class="row"><span class="nm">x6 · 24</span><i style="width:96px"></i></div></div>`
+    showcaseHtml: `<div class="fd-spacing-scale"><div class="row"><span class="nm">space/4</span><i style="width:16px"></i></div><div class="row"><span class="nm">space/8</span><i style="width:32px"></i></div><div class="row"><span class="nm">space/12</span><i style="width:48px"></i></div><div class="row"><span class="nm">space/16</span><i style="width:64px"></i></div><div class="row"><span class="nm">space/20</span><i style="width:80px"></i></div><div class="row"><span class="nm">space/24</span><i style="width:96px"></i></div></div>`
   },
   {
     slug: "radius",
     name: "Radius",
-    token: "radius.md",
-    desc: "defaultRadiusTokens — sm · md · lg 세 단계, 4 · 6 · 8px이에요.",
+    token: "radius/6",
+    desc: "defaultRadiusTokens — Figma radius/0~16 (0·2·4·5·6·8·12·16px)이에요.",
     paras: [
-      "입력과 버튼은 sm(4px), 카드류는 md(6px), 큰 패널은 lg(8px)를 사용해요.",
+      "버튼은 radius/4, 입력 칸은 radius/5, 카드류는 radius/6, 큰 패널은 radius/8을 사용해요.",
       "같은 층위의 요소는 같은 라운드를 지켜요. 임의의 라운드 값은 쓰지 않아요."
     ],
     showcaseTitle: "Radius Tokens",
-    showcaseHtml: `<div class="fd-radius-row"><div class="chip-r" style="border-radius:4px">sm · 4px</div><div class="chip-r" style="border-radius:6px">md · 6px</div><div class="chip-r" style="border-radius:8px">lg · 8px</div></div>`
+    showcaseHtml: `<div class="fd-radius-row"><div class="chip-r" style="border-radius:4px">radius/4</div><div class="chip-r" style="border-radius:6px">radius/6</div><div class="chip-r" style="border-radius:8px">radius/8</div></div>`
   },
   {
     slug: "shadow",

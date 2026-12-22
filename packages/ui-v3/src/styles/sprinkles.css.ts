@@ -1,14 +1,14 @@
 import { createSprinkles, defineProperties } from "@vanilla-extract/sprinkles";
-import { themeVars } from "@lds/tokens";
+import { breakpointTokens, themeVars } from "@lds/tokens";
 
 const layoutProperties = defineProperties({
   conditions: {
     mobile: {},
     tablet: {
-      "@media": "screen and (min-width: 768px)"
+      "@media": `screen and (min-width: ${breakpointTokens.sm}px)`
     },
     desktop: {
-      "@media": "screen and (min-width: 1280px)"
+      "@media": `screen and (min-width: ${breakpointTokens.lg}px)`
     }
   },
   defaultCondition: "mobile",
@@ -18,7 +18,7 @@ const layoutProperties = defineProperties({
     alignItems: ["stretch", "center"],
     justifyContent: ["flex-start", "center", "space-between"],
     width: ["100%"],
-    gap: themeVars.spacing
+    gap: themeVars.space
   }
 });
 

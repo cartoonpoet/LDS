@@ -50,7 +50,7 @@ export const panel = recipe({
     flexDirection: "column",
     maxWidth: "100vw",
     backgroundColor: semanticColorRoles.surface.canvas,
-    boxShadow: themeVars.shadow.modal,
+    boxShadow: themeVars.shadow.modalShadow.popover,
     fontFamily: themeVars.font.family,
     color: semanticColorRoles.text.primary,
     overflow: "hidden",

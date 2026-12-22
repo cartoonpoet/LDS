@@ -43,7 +43,7 @@ Zeplin 보드에서 직접 보이는 raw palette / scale을 담습니다.
 - `bluePalette[500]`
 - `grayPalette[300]`
 - `fontSizeScale.md`
-- `spacing.x3`
+- `space[12]`
 
 ### 2) Semantic
 실제 UI 의도를 표현하는 alias입니다.
@@ -83,7 +83,7 @@ import { semanticColorRoles, themeVars } from "@lds/tokens";
 const primaryButton = {
   backgroundColor: semanticColorRoles.button.solid.primary.background,
   color: semanticColorRoles.button.solid.primary.text,
-  borderRadius: themeVars.radius.sm
+  borderRadius: themeVars.radius[4]
 };
 ```
 
@@ -104,7 +104,7 @@ const brandOverride = createLdsThemeVars({
 
 - `themeVars`
 - `defaultColorTokens`
-- `defaultSpacingTokens`
+- `defaultSpaceTokens`
 - `lightThemeClass`
 - `createLdsThemeVars`
 

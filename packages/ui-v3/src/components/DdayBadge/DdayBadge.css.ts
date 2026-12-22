@@ -6,8 +6,8 @@ export const badge = recipe({
     display: "inline-flex",
     alignItems: "center",
     boxSizing: "border-box",
-    padding: `2px ${themeVars.spacing.x2}`,
-    borderRadius: themeVars.radius.sm,
+    padding: `2px ${themeVars.space[8]}`,
+    borderRadius: themeVars.radius[4],
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeSm,
     fontWeight: themeVars.font.weightBold,
@@ -32,7 +32,7 @@ export const badge = recipe({
       },
       neutral: {
         background: semanticColorRoles.surface.raised,
-        color: semanticColorRoles.text.secondary,
+        color: semanticColorRoles.text.bodyText,
       },
       overdue: {
         background: themeVars.color.accentDark,

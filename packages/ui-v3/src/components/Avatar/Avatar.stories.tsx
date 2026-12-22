@@ -107,6 +107,7 @@ export const StatusDots: Story = {
       <Avatar src={PHOTO} status="online" />
       <Avatar src={PHOTO} status="away" />
       <Avatar src={PHOTO} status="busy" />
+      <Avatar src={PHOTO} status="offline" />
       <Avatar system status="online" />
       <Avatar initials="PI" color="success" status="online" />
       <Avatar initials="PI" color="success" status="away" />

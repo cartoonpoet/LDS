@@ -21,7 +21,7 @@ globalStyle(".Toastify__progress-bar-theme--light, .Toastify__progress-bar-theme
 /* ─── root ─── */
 export const root = style({
   width: 380,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   backgroundColor: semanticColorRoles.surface.canvas,
   overflow: "hidden",
   fontFamily: themeVars.font.family,
@@ -32,8 +32,8 @@ export const root = style({
 export const top = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
-  padding: `${themeVars.spacing.x3} 14px`,
+  gap: themeVars.space[8],
+  padding: `${themeVars.space[12]} 14px`,
 });
 
 /* ─── icon circle ─── */
@@ -65,7 +65,7 @@ export const titleArea = style({
   minWidth: 0,
   display: "flex",
   alignItems: "baseline",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const heading = style({
@@ -144,8 +144,8 @@ export const toastOverride = recipe({
     padding: 0,
     margin: 0,
     minHeight: "unset",
-    borderRadius: themeVars.radius.sm,
-    boxShadow: themeVars.shadow.raised,
+    borderRadius: themeVars.radius[4],
+    boxShadow: themeVars.shadow.modalShadow.card,
     backgroundColor: "transparent",
     cursor: "default",
   },

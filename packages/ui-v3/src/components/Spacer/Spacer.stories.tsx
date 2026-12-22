@@ -35,7 +35,7 @@ export const TemplateCode: Story = {
         code: `import { HStack, Spacer, Button } from "@lawkit/ui";
 
 // 제목 왼쪽, 버튼 오른쪽 끝
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <h2>사건 목록</h2>
   <Spacer />
   <Button>+ 사건 등록</Button>

@@ -25,14 +25,14 @@ export const root = recipe({
     {
       variants: { variant: "shadow", expanded: true },
       style: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         boxShadow: "0 0 8px rgba(0, 0, 0, 0.08)",
       },
     },
     {
       variants: { variant: "shadow", expanded: false },
       style: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
       },
     },
     /* Border: always bordered */
@@ -52,14 +52,14 @@ export const root = recipe({
     {
       variants: { variant: "margin", expanded: true },
       style: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         boxShadow: "0 0 8px rgba(0, 0, 0, 0.08)",
       },
     },
     {
       variants: { variant: "margin", expanded: false },
       style: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         boxShadow: "0 2px 15px rgba(0, 0, 0, 0.06)",
       },
     },
@@ -75,9 +75,9 @@ export const header = recipe({
   base: {
     display: "flex",
     alignItems: "center",
-    gap: themeVars.spacing.x2,
+    gap: themeVars.space[8],
     width: "100%",
-    padding: `10px ${themeVars.spacing.x3}`,
+    padding: `10px ${themeVars.space[12]}`,
     border: "none",
     backgroundColor: "transparent",
     cursor: "pointer",
@@ -120,7 +120,7 @@ export const chevron = recipe({
     width: 18,
     height: 18,
     flexShrink: 0,
-    color: semanticColorRoles.text.secondary,
+    color: semanticColorRoles.text.bodyText,
     transition: `transform ${themeVars.duration.slow} ${themeVars.easing.standard}`,
   },
   variants: {
@@ -146,7 +146,7 @@ export const headerAction = style({
   width: 16,
   height: 16,
   flexShrink: 0,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
 });
 
 /* ─── content area ─── */
@@ -185,10 +185,10 @@ export const contentInner = recipe({
 });
 
 export const contentBody = style({
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x3}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[12]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightRegular,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
   lineHeight: 1.5,
 });
 
@@ -203,7 +203,7 @@ export const group = recipe({
       default: {},
       shadow: {},
       border: {},
-      margin: { gap: themeVars.spacing.x2 },
+      margin: { gap: themeVars.space[8] },
     },
   },
   defaultVariants: { variant: "default" },

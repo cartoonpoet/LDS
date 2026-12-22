@@ -34,9 +34,9 @@ describe("HStack", () => {
 
   // gap
   it("applies gap via inline style", () => {
-    const { container } = render(<HStack gap="x2">x</HStack>);
+    const { container } = render(<HStack gap={8}>x</HStack>);
     const el = container.firstChild as HTMLElement;
-    expect(el.style.gap).toBe(themeVars.spacing.x2);
+    expect(el.style.gap).toBe(themeVars.space[8]);
   });
 
   it("does not set gap style when gap is omitted", () => {
@@ -46,31 +46,31 @@ describe("HStack", () => {
   });
 
   it.each([
-    ["x1", themeVars.spacing.x1],
-    ["x2", themeVars.spacing.x2],
-    ["x3", themeVars.spacing.x3],
-    ["x4", themeVars.spacing.x4],
-    ["x5", themeVars.spacing.x5],
-    ["x6", themeVars.spacing.x6],
+    [4, themeVars.space[4]],
+    [8, themeVars.space[8]],
+    [12, themeVars.space[12]],
+    [16, themeVars.space[16]],
+    [20, themeVars.space[20]],
+    [24, themeVars.space[24]],
   ] as const)("gap=%s applies correct token value", (token, expected) => {
     const { container } = render(<HStack gap={token}>x</HStack>);
     expect((container.firstChild as HTMLElement).style.gap).toBe(expected);
   });
 
   it("all gap token values are distinct", () => {
-    const values = (["x1", "x2", "x3", "x4", "x5", "x6"] as const).map(
-      (g) => themeVars.spacing[g]
+    const values = ([0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48] as const).map(
+      (g) => themeVars.space[g]
     );
-    expect(new Set(values).size).toBe(6);
+    expect(new Set(values).size).toBe(values.length);
   });
 
   // style 병합
   it("merges custom style with gap", () => {
     const { container } = render(
-      <HStack gap="x2" style={{ padding: "8px" }}>x</HStack>
+      <HStack gap={8} style={{ padding: "8px" }}>x</HStack>
     );
     const el = container.firstChild as HTMLElement;
-    expect(el.style.gap).toBe(themeVars.spacing.x2);
+    expect(el.style.gap).toBe(themeVars.space[8]);
     expect(el.style.padding).toBe("8px");
   });
 
@@ -184,9 +184,9 @@ describe("VStack", () => {
 
   // gap
   it("applies gap via inline style", () => {
-    const { container } = render(<VStack gap="x4">x</VStack>);
+    const { container } = render(<VStack gap={16}>x</VStack>);
     const el = container.firstChild as HTMLElement;
-    expect(el.style.gap).toBe(themeVars.spacing.x4);
+    expect(el.style.gap).toBe(themeVars.space[16]);
   });
 
   it("does not set gap style when gap is omitted", () => {
@@ -195,12 +195,12 @@ describe("VStack", () => {
   });
 
   it.each([
-    ["x1", themeVars.spacing.x1],
-    ["x2", themeVars.spacing.x2],
-    ["x3", themeVars.spacing.x3],
-    ["x4", themeVars.spacing.x4],
-    ["x5", themeVars.spacing.x5],
-    ["x6", themeVars.spacing.x6],
+    [4, themeVars.space[4]],
+    [8, themeVars.space[8]],
+    [12, themeVars.space[12]],
+    [16, themeVars.space[16]],
+    [20, themeVars.space[20]],
+    [24, themeVars.space[24]],
   ] as const)("gap=%s applies correct token value", (token, expected) => {
     const { container } = render(<VStack gap={token}>x</VStack>);
     expect((container.firstChild as HTMLElement).style.gap).toBe(expected);
@@ -209,10 +209,10 @@ describe("VStack", () => {
   // style 병합
   it("merges custom style with gap", () => {
     const { container } = render(
-      <VStack gap="x3" style={{ padding: "16px" }}>x</VStack>
+      <VStack gap={12} style={{ padding: "16px" }}>x</VStack>
     );
     const el = container.firstChild as HTMLElement;
-    expect(el.style.gap).toBe(themeVars.spacing.x3);
+    expect(el.style.gap).toBe(themeVars.space[12]);
     expect(el.style.padding).toBe("16px");
   });
 

@@ -9,7 +9,7 @@ export const EXIT_MS = parseInt(defaultDurationTokens.base, 10);
 export const root = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   fontFamily: themeVars.font.family,
   width: "100%",
 });
@@ -18,12 +18,12 @@ export const root = style({
 export const trigger = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   width: "100%",
   height: 38,
   padding: "0 14px",
   backgroundColor: semanticColorRoles.surface.canvas,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[5],
   border: `1px solid ${semanticColorRoles.field.border}`,
   boxSizing: "border-box",
   cursor: "pointer",
@@ -66,13 +66,13 @@ export const triggerIcon = style({
 export const tags = style({
   display: "flex",
   flexWrap: "wrap",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 export const tag = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 24,
   padding: "0 10px",
   borderRadius: 30,
@@ -116,11 +116,11 @@ export const menu = recipe({
     right: 0,
     zIndex: 1000,
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.raised,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.shadow8,
     maxHeight: 200,
     overflowY: "auto",
-    padding: `${themeVars.spacing.x1} 0`,
+    padding: `${themeVars.space[4]} 0`,
     animation: `${slideFromTop} ${themeVars.duration.base} ${themeVars.easing.standard}`,
     transition: `transform ${themeVars.duration.base} ${themeVars.easing.standard}, opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,
   },
@@ -136,9 +136,9 @@ export const menu = recipe({
 export const option = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   width: "100%",
-  padding: `6px ${themeVars.spacing.x3}`,
+  padding: `6px ${themeVars.space[12]}`,
   minHeight: 32,
   border: "none",
   backgroundColor: "transparent",

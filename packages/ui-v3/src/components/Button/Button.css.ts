@@ -12,7 +12,7 @@ export const root = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x2,
+    gap: themeVars.space[8],
     border: "none",
     cursor: "pointer",
     fontFamily: themeVars.font.family,
@@ -52,21 +52,21 @@ export const root = recipe({
     },
 
     shape: {
-      rounded: { borderRadius: themeVars.radius.sm },
+      rounded: { borderRadius: themeVars.radius[4] },
       round: { borderRadius: "9999px" },
     },
 
     size: {
       small: {
-        padding: `${themeVars.spacing.x2} ${themeVars.spacing.x4}`,
+        padding: `${themeVars.space[8]} ${themeVars.space[16]}`,
         fontSize: themeVars.font.sizeSm,
       },
       medium: {
-        padding: `${themeVars.spacing.x3} ${themeVars.spacing.x5}`,
+        padding: `${themeVars.space[12]} ${themeVars.space[20]}`,
         fontSize: themeVars.font.sizeMd,
       },
       large: {
-        padding: `${themeVars.spacing.x4} ${themeVars.spacing.x6}`,
+        padding: `${themeVars.space[16]} ${themeVars.space[24]}`,
         fontSize: themeVars.font.sizeLg,
       },
     },

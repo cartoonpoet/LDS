@@ -6,7 +6,7 @@ import { semanticColorRoles, themeVars, grayPalette } from "@lds/tokens";
 export const wrapper = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   cursor: "pointer",
   userSelect: "none",
   fontFamily: themeVars.font.family,

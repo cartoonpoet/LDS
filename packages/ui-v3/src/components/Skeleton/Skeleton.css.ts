@@ -18,13 +18,13 @@ export const root = recipe({
   variants: {
     variant: {
       rect: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
       },
       circle: {
         borderRadius: "50%",
       },
       text: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         height: 14,
       },
     },

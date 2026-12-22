@@ -27,28 +27,28 @@ export const tooltip = recipe({
         left: "50%",
         transform: "translateX(-50%)",
         flexDirection: "column",
-        marginBottom: themeVars.spacing.x1,
+        marginBottom: themeVars.space[4],
       },
       bottom: {
         top: "100%",
         left: "50%",
         transform: "translateX(-50%)",
         flexDirection: "column-reverse",
-        marginTop: themeVars.spacing.x1,
+        marginTop: themeVars.space[4],
       },
       left: {
         right: "100%",
         top: "50%",
         transform: "translateY(-50%)",
         flexDirection: "row",
-        marginRight: themeVars.spacing.x1,
+        marginRight: themeVars.space[4],
       },
       right: {
         left: "100%",
         top: "50%",
         transform: "translateY(-50%)",
         flexDirection: "row-reverse",
-        marginLeft: themeVars.spacing.x1,
+        marginLeft: themeVars.space[4],
       },
     },
   },
@@ -76,13 +76,16 @@ const slideFromLeft = keyframes({
 export const body = recipe({
   base: {
     backgroundColor: darkPalette[700],
-    borderRadius: themeVars.radius.md,
-    padding: `5px ${themeVars.spacing.x3}`,
+    borderRadius: themeVars.radius[6],
     maxWidth: 280,
     whiteSpace: "normal",
     transition: `transform ${themeVars.duration.base} ${themeVars.easing.standard}, opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,
   },
   variants: {
+    size: {
+      medium: { padding: `5px ${themeVars.space[12]}` },
+      large: { padding: `10px ${themeVars.space[12]}` },
+    },
     placement: {
       top: { animation: `${slideFromBottom} ${themeVars.duration.base} ${themeVars.easing.standard}` },
       bottom: { animation: `${slideFromTop} ${themeVars.duration.base} ${themeVars.easing.standard}` },
@@ -100,7 +103,7 @@ export const body = recipe({
     { variants: { placement: "left", closing: true }, style: { transform: "translateX(4px)" } },
     { variants: { placement: "right", closing: true }, style: { transform: "translateX(-4px)" } },
   ],
-  defaultVariants: { placement: "top", closing: false },
+  defaultVariants: { size: "medium", placement: "top", closing: false },
 });
 
 /* ─── single-line content ─── */
@@ -119,7 +122,7 @@ export const title = style({
   fontWeight: themeVars.font.weightBold,
   lineHeight: "16px",
   color: semanticColorRoles.text.inverse,
-  marginBottom: themeVars.spacing.x1,
+  marginBottom: themeVars.space[4],
 });
 
 /* ─── arrow shapes ─── */

@@ -6,19 +6,19 @@ export const root = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: themeVars.spacing.x5,
+  gap: themeVars.space[20],
   height: 62,
-  padding: `0 ${themeVars.spacing.x6}`,
+  padding: `0 ${themeVars.space[24]}`,
   boxSizing: "border-box",
   fontFamily: themeVars.font.family,
   background: semanticColorRoles.surface.canvas,
-  boxShadow: themeVars.shadow.raised,
+  boxShadow: themeVars.shadow.navigationShadow.gnb,
 });
 
 export const start = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flex: 1,
   minWidth: 0,
 });
@@ -26,7 +26,7 @@ export const start = style({
 export const end = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
@@ -40,7 +40,7 @@ export const iconButton = style({
   height: 28,
   padding: 0,
   border: "none",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   background: "transparent",
   color: semanticColorRoles.text.primary,
   cursor: "pointer",
@@ -61,7 +61,7 @@ export const divider = style({
   flexShrink: 0,
   width: 1,
   height: 28,
-  marginInline: themeVars.spacing.x2,
+  marginInline: themeVars.space[8],
   background: semanticColorRoles.border.subtle,
 });
 
@@ -69,11 +69,11 @@ export const divider = style({
 export const profile = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x3,
-  marginLeft: themeVars.spacing.x2,
+  gap: themeVars.space[12],
+  marginLeft: themeVars.space[8],
   padding: 0,
   border: "none",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   background: "transparent",
   color: "inherit",
   font: "inherit",
@@ -95,7 +95,7 @@ export const profileText = style({
 });
 
 export const profileName = style({
-  ...textStyles.bodyParagraph.semibold,
+  ...textStyles.bodyParagraph.semiBold,
   fontFamily: themeVars.font.family,
   color: semanticColorRoles.text.heading,
   whiteSpace: "nowrap",

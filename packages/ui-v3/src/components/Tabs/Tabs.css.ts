@@ -1,6 +1,9 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { semanticColorRoles, themeVars, darkPalette, opacityPalette } from "@lds/tokens";
+import { semanticColorRoles, textStyles, themeVars, opacityPalette, alphaPalette, fontWeightScale } from "@lds/tokens";
+
+/* Figma Tabs Type=Basic 탭 사이 간격 */
+export const BASIC_GAP = 14;
 
 /* ─── container ─── */
 export const root = style({
@@ -16,20 +19,31 @@ export const tabRow = style({
 });
 
 /* ─── tab list (scrollable area) ─── */
-export const tabList = style({
-  position: "relative",
-  display: "flex",
-  flex: 1,
-  minWidth: 0,
+export const tabList = recipe({
+  base: {
+    position: "relative",
+    display: "flex",
+    flex: 1,
+    minWidth: 0,
+  },
+  variants: {
+    type: {
+      basic: { gap: BASIC_GAP },
+      line: { gap: themeVars.space[8] },
+    },
+  },
+  defaultVariants: { type: "basic" },
 });
 
-/* ─── sliding pill (선택된 탭 배경 — translateX로 이동) ─── */
+/* ─── sliding pill (Basic 선택 탭 — 흰 배경 + primary 테두리, translateX로 이동) ─── */
 export const slidingPill = recipe({
   base: {
     position: "absolute",
     top: 0,
     left: 0,
-    backgroundColor: semanticColorRoles.action.primary.default,
+    boxSizing: "border-box",
+    backgroundColor: semanticColorRoles.surface.canvas,
+    border: `1px solid ${semanticColorRoles.action.primary.default}`,
     transition: `transform ${themeVars.duration.base} ${themeVars.easing.standard}`,
     zIndex: 0,
   },
@@ -50,8 +64,7 @@ export const tabItem = recipe({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x1,
-    flex: 1,
+    gap: themeVars.space[4],
     border: "none",
     backgroundColor: "transparent",
     cursor: "pointer",
@@ -59,6 +72,7 @@ export const tabItem = recipe({
     fontWeight: themeVars.font.weightMedium,
     lineHeight: 1,
     textAlign: "center",
+    whiteSpace: "nowrap",
     transition: `color ${themeVars.duration.base} ${themeVars.easing.standard}`,
     selectors: {
       "&:focus-visible": {
@@ -68,18 +82,28 @@ export const tabItem = recipe({
     },
   },
   variants: {
+    type: {
+      basic: {
+        flex: 1,
+        minWidth: 0,
+        overflow: "hidden",
+        textOverflow: "ellipsis",
+        gap: themeVars.space[6],
+        padding: "0 21px",
+      },
+      line: {
+        flex: "none",
+        padding: `0 ${themeVars.space[12]}`,
+        borderBottom: "2px solid transparent",
+      },
+    },
     active: {
       true: {
-        color: semanticColorRoles.text.inverse,
+        color: semanticColorRoles.action.primary.default,
+        fontWeight: fontWeightScale.semibold,
       },
       false: {
-        backgroundColor: `${darkPalette[700]}1F`,
         color: semanticColorRoles.text.primary,
-        selectors: {
-          "&:hover": {
-            backgroundColor: `${darkPalette[700]}33`,
-          },
-        },
       },
     },
     size: {
@@ -93,10 +117,38 @@ export const tabItem = recipe({
       },
     },
   },
+  compoundVariants: [
+    {
+      variants: { type: "basic", active: false },
+      style: {
+        backgroundColor: opacityPalette.dark,
+        selectors: { "&:hover": { backgroundColor: alphaPalette.dark16 } },
+      },
+    },
+    {
+      variants: { type: "line", active: true },
+      style: { borderBottomColor: semanticColorRoles.action.primary.default },
+    },
+    {
+      variants: { type: "line" },
+      style: { ...textStyles.bodyParagraph.default, height: 40 },
+    },
+    {
+      variants: { type: "line", active: true },
+      style: { fontWeight: fontWeightScale.semibold },
+    },
+  ],
   defaultVariants: {
+    type: "basic",
     active: false,
     size: "large",
   },
+});
+
+/* ─── Line count (Figma Tabs / Line Item Count — primary Semi Bold 글자) ─── */
+export const lineCount = style({
+  ...textStyles.bodyParagraph.semiBold,
+  color: semanticColorRoles.action.primary.default,
 });
 
 /* ─── badge ─── */
@@ -110,26 +162,17 @@ export const badge = recipe({
     fontWeight: themeVars.font.weightMedium,
     lineHeight: 1,
     minWidth: 20,
-    paddingInline: 6,
+    paddingInline: 7,
+    backgroundColor: semanticColorRoles.action.primary.default,
+    color: semanticColorRoles.text.inverse,
   },
   variants: {
-    active: {
-      true: {
-        backgroundColor: semanticColorRoles.text.inverse,
-        color: semanticColorRoles.action.primary.default,
-      },
-      false: {
-        backgroundColor: opacityPalette.black,
-        color: semanticColorRoles.text.primary,
-      },
-    },
     size: {
       large: { height: 20, fontSize: themeVars.font.sizeMd },
-      medium: { height: 18, fontSize: themeVars.font.sizeSm },
+      medium: { height: 18, ...textStyles.label.sm },
     },
   },
   defaultVariants: {
-    active: false,
     size: "large",
   },
 });
@@ -139,8 +182,8 @@ export const actionButton = style({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: themeVars.spacing.x1,
-  padding: `0 ${themeVars.spacing.x3}`,
+  gap: themeVars.space[4],
+  padding: `0 ${themeVars.space[12]}`,
   border: "none",
   background: "none",
   cursor: "pointer",
@@ -167,10 +210,18 @@ export const actionIcon = style({
   flexShrink: 0,
 });
 
-/* ─── bottom indicator line ─── */
-export const indicator = style({
-  width: "100%",
-  height: 1,
-  backgroundColor: semanticColorRoles.action.primary.default,
-  flexShrink: 0,
+/* ─── bottom indicator line (Basic: primary · Line: color/border/border) ─── */
+export const indicator = recipe({
+  base: {
+    width: "100%",
+    height: 1,
+    flexShrink: 0,
+  },
+  variants: {
+    type: {
+      basic: { backgroundColor: semanticColorRoles.action.primary.default },
+      line: { backgroundColor: semanticColorRoles.border.default },
+    },
+  },
+  defaultVariants: { type: "basic" },
 });

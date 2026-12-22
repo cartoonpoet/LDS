@@ -7,8 +7,8 @@ export const container = recipe({
     width: "100%",
     marginLeft: "auto",
     marginRight: "auto",
-    paddingLeft: themeVars.spacing.x5,
-    paddingRight: themeVars.spacing.x5,
+    paddingLeft: themeVars.space[20],
+    paddingRight: themeVars.space[20],
   },
   variants: {
     size: {

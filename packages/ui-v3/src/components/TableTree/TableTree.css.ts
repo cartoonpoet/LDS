@@ -25,7 +25,7 @@ export const thead = style({
 
 export const th = style({
   height: 42,
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightBold,
   lineHeight: "42px",
@@ -88,7 +88,7 @@ export const trClickable = style({
 });
 
 export const td = style({
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[16]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
   lineHeight: "21px",
@@ -109,7 +109,7 @@ export const tdBordered = style({
 export const firstCell = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   minWidth: 0,
 });
 
@@ -129,7 +129,7 @@ export const toggleButton = style({
   padding: 0,
   border: "none",
   backgroundColor: "transparent",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   cursor: "pointer",
   color: grayPalette[500],
   flexShrink: 0,
@@ -176,7 +176,7 @@ export const emptyRow = style({
 
 export const emptyCell = style({
   textAlign: "center",
-  padding: `${themeVars.spacing.x6} ${themeVars.spacing.x6}`,
+  padding: `${themeVars.space[24]} ${themeVars.space[24]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
   color: grayPalette[500],

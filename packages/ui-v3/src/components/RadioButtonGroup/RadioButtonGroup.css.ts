@@ -34,8 +34,8 @@ export const item = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x1,
-    borderRadius: themeVars.radius.sm,
+    gap: themeVars.space[4],
+    borderRadius: themeVars.radius[4],
     cursor: "pointer",
     fontFamily: themeVars.font.family,
     fontWeight: themeVars.font.weightMedium,
@@ -90,7 +90,7 @@ export const item = recipe({
       subtle: {
         border: `1px solid ${action.secondary.subtle}`,
         backgroundColor: "transparent",
-        color: semanticColorRoles.text.secondary,
+        color: semanticColorRoles.text.bodyText,
         selectors: {
           "&:hover:not([aria-checked='true'])": {
             backgroundColor: action.primary.subtle,
@@ -119,12 +119,12 @@ export const item = recipe({
     size: {
       small: {
         height: 31,
-        padding: `0 ${themeVars.spacing.x2}`,
+        padding: `0 ${themeVars.space[8]}`,
         fontSize: themeVars.font.sizeSm,
       },
       medium: {
         height: 38,
-        padding: `0 ${themeVars.spacing.x3}`,
+        padding: `0 ${themeVars.space[12]}`,
         fontSize: themeVars.font.sizeMd,
       },
     },

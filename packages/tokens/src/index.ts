@@ -1,9 +1,11 @@
 export type { LdsColorTokens } from "./foundation/color-palette";
-export { defaultColorTokens, grayPalette, bluePalette, greenPalette, redPalette, yellowPalette, cyanPalette, darkPalette, opacityPalette, scourtPalette, bootstrapPalette, socialPalette } from "./foundation/color-palette";
-export type { LdsSpacingTokens } from "./foundation/spacing-scale";
-export { spacingScale, defaultSpacingTokens } from "./foundation/spacing-scale";
+export { defaultColorTokens, grayPalette, bluePalette, greenPalette, redPalette, yellowPalette, cyanPalette, darkPalette, opacityPalette, alphaPalette, scourtPalette, bootstrapPalette, socialPalette } from "./foundation/color-palette";
+export type { LdsSpaceTokens } from "./foundation/spacing-scale";
+export { defaultSpaceTokens } from "./foundation/spacing-scale";
 export { defaultRadiusTokens } from "./foundation/radius-scale";
 export { defaultShadowTokens } from "./foundation/shadow-scale";
+export { defaultSizeTokens } from "./foundation/size-scale";
+export { breakpointTokens } from "./foundation/breakpoint-scale";
 export { defaultDurationTokens } from "./foundation/duration-scale";
 export { defaultEasingTokens } from "./foundation/easing-scale";
 export { fontFamilyTokens, fontSizeScale, lineHeightScale, fontWeightScale, letterSpacingScale } from "./foundation/typography-scale";

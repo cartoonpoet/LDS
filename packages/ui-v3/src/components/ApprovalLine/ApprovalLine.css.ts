@@ -5,7 +5,7 @@ import { semanticColorRoles, themeVars } from "@lds/tokens";
 export const root = recipe({
   base: {
     display: "flex",
-    gap: themeVars.spacing.x3,
+    gap: themeVars.space[12],
     width: "100%"
   },
   variants: {
@@ -13,7 +13,7 @@ export const root = recipe({
       horizontal: {
         alignItems: "stretch",
         overflowX: "auto",
-        paddingBottom: themeVars.spacing.x1
+        paddingBottom: themeVars.space[4]
       },
       vertical: {
         flexDirection: "column"
@@ -30,10 +30,10 @@ export const item = recipe({
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    gap: themeVars.spacing.x2,
+    gap: themeVars.space[8],
     minWidth: "180px",
-    padding: themeVars.spacing.x4,
-    borderRadius: themeVars.radius.md,
+    padding: themeVars.space[16],
+    borderRadius: themeVars.radius[6],
     border: `1px solid ${semanticColorRoles.border.subtle}`,
     background: semanticColorRoles.surface.canvas,
     color: semanticColorRoles.text.primary,
@@ -70,15 +70,15 @@ export const connector = recipe({
       horizontal: {
         top: "50%",
         left: "100%",
-        width: themeVars.spacing.x3,
+        width: themeVars.space[12],
         height: "1px",
         transform: "translateY(-50%)"
       },
       vertical: {
         top: "100%",
-        left: themeVars.spacing.x4,
+        left: themeVars.space[16],
         width: "1px",
-        height: themeVars.spacing.x3
+        height: themeVars.space[12]
       }
     },
     status: {
@@ -98,13 +98,13 @@ export const header = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: themeVars.spacing.x3
+  gap: themeVars.space[12]
 });
 
 export const nameBlock = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   minWidth: 0
 });
 
@@ -118,7 +118,7 @@ export const name = style({
 export const role = style({
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeSm,
-  color: semanticColorRoles.text.secondary
+  color: semanticColorRoles.text.bodyText
 });
 
 export const order = style({
@@ -129,7 +129,7 @@ export const order = style({
   height: "28px",
   borderRadius: "999px",
   background: semanticColorRoles.surface.subtle,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
   fontSize: themeVars.font.sizeSm,
   fontWeight: themeVars.font.weightBold
 });
@@ -137,16 +137,16 @@ export const order = style({
 export const meta = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   fontSize: themeVars.font.sizeSm,
-  color: semanticColorRoles.text.secondary
+  color: semanticColorRoles.text.bodyText
 });
 
 export const comment = style({
-  paddingTop: themeVars.spacing.x2,
+  paddingTop: themeVars.space[8],
   borderTop: `1px solid ${semanticColorRoles.border.subtle}`,
   fontSize: themeVars.font.sizeSm,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
   whiteSpace: "pre-wrap"
 });
 

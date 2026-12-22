@@ -8,7 +8,7 @@ const selectIndicator = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org
 export const fieldShell = style([
   sprinkles({
     display: "grid",
-    gap: "x1",
+    gap: 4,
     width: "100%"
   })
 ]);
@@ -27,9 +27,9 @@ export const fieldControl = recipe({
     maxWidth: "100%",
     boxSizing: "border-box",
     minHeight: "34px",
-    padding: `0 ${themeVars.spacing.x3}`,
+    padding: `0 ${themeVars.space[12]}`,
     border: `1px solid ${themeVars.color.neutralBorder}`,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     backgroundColor: themeVars.color.neutralSurface,
     color: themeVars.color.textPrimary,
     fontFamily: themeVars.font.family,
@@ -63,9 +63,9 @@ export const fieldControl = recipe({
       input: {},
       select: {
         appearance: "none",
-        paddingRight: themeVars.spacing.x6,
+        paddingRight: themeVars.space[24],
         backgroundImage: selectIndicator,
-        backgroundPosition: `right ${themeVars.spacing.x3} center`,
+        backgroundPosition: `right ${themeVars.space[12]} center`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "10px 6px"
       }

@@ -8,7 +8,7 @@ export const container = style({
   flexDirection: "column",
   backgroundColor: semanticColorRoles.surface.canvas,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   fontFamily: themeVars.font.family,
   overflow: "hidden",
   userSelect: "none",
@@ -26,7 +26,7 @@ export const header = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[16]}`,
 });
 
 export const headerTitle = style({
@@ -47,7 +47,7 @@ export const navButton = style({
   cursor: "pointer",
   color: grayPalette[500],
   padding: 0,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   transition: `color ${themeVars.duration.base} ${themeVars.easing.standard}`,
   ":hover": {
     color: grayPalette[700],
@@ -63,7 +63,7 @@ export const navPlaceholder = style({
 export const weekdays = style({
   display: "grid",
   gridTemplateColumns: "repeat(7, 1fr)",
-  padding: `0 ${themeVars.spacing.x2}`,
+  padding: `0 ${themeVars.space[8]}`,
 });
 
 export const weekdayLabel = style({
@@ -72,7 +72,7 @@ export const weekdayLabel = style({
   color: semanticColorRoles.text.primary,
   textAlign: "center",
   lineHeight: "18px",
-  padding: `${themeVars.spacing.x1} 0`,
+  padding: `${themeVars.space[4]} 0`,
 });
 
 /* ─── divider ─── */
@@ -85,7 +85,7 @@ export const divider = style({
 export const dateGrid = style({
   display: "grid",
   gridTemplateColumns: "repeat(7, 1fr)",
-  padding: `${themeVars.spacing.x1} ${themeVars.spacing.x2}`,
+  padding: `${themeVars.space[4]} ${themeVars.space[8]}`,
   rowGap: 2,
 });
 
@@ -214,15 +214,15 @@ export const timeRow = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: themeVars.spacing.x1,
-  padding: `${themeVars.spacing.x2} ${themeVars.spacing.x3}`,
+  gap: themeVars.space[4],
+  padding: `${themeVars.space[8]} ${themeVars.space[12]}`,
 });
 
 export const timeInput = style({
   width: 80,
   height: 36,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   textAlign: "center",
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightRegular,
@@ -245,7 +245,7 @@ export const amPmToggle = style({
   minWidth: 48,
   height: 36,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
   fontFamily: themeVars.font.family,
@@ -253,7 +253,7 @@ export const amPmToggle = style({
   backgroundColor: semanticColorRoles.surface.canvas,
   color: grayPalette[800],
   boxSizing: "border-box",
-  padding: `0 ${themeVars.spacing.x2}`,
+  padding: `0 ${themeVars.space[8]}`,
   transition: `border-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
   ":hover": {
     borderColor: grayPalette[500],
@@ -265,7 +265,7 @@ export const rangeContainer = style({
   display: "inline-flex",
   backgroundColor: semanticColorRoles.surface.canvas,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.lg,
+  borderRadius: themeVars.radius[8],
   fontFamily: themeVars.font.family,
   overflow: "hidden",
   userSelect: "none",

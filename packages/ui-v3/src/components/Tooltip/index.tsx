@@ -5,6 +5,7 @@ import { usePresence } from "../../lib/usePresence";
 import * as s from "./Tooltip.css";
 
 export type TooltipPlacement = "top" | "bottom" | "left" | "right";
+export type TooltipSize = "medium" | "large";
 
 export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, "title" | "content"> {
   /** 툴팁에 표시할 텍스트 */
@@ -13,6 +14,8 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
   title?: ReactNode;
   /** 화살표 방향 */
   placement?: TooltipPlacement;
+  /** 크기 (Figma Size: Medium 상하 5px · Large 상하 10px) */
+  size?: TooltipSize;
   /** 지연 시간 (ms) */
   delay?: number;
   /** 비활성화 */
@@ -27,6 +30,7 @@ export interface TooltipProps extends Omit<HTMLAttributes<HTMLDivElement>, "titl
  * 마우스 호버 시 부가 정보를 표시하는 다크 툴팁.
  *
  * - `placement`: top / bottom / left / right
+ * - `size`: medium / large
  * - `title` + `content`: 2줄 변형 (이름 + 연락처 등)
  * - `content`만 사용: 1줄 변형
  */
@@ -34,6 +38,7 @@ export function Tooltip({
   content,
   title,
   placement = "top",
+  size = "medium",
   delay = 200,
   disabled = false,
   children,
@@ -69,7 +74,7 @@ export function Tooltip({
       {children}
       {mounted && (
         <div className={s.tooltip({ placement })} role="tooltip">
-          <div className={s.body({ placement, closing })}>
+          <div className={s.body({ size, placement, closing })}>
             {title && <div className={s.title}>{title}</div>}
             <div className={s.content}>{content}</div>
           </div>

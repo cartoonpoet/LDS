@@ -14,16 +14,16 @@ const slideUp = keyframes({
 export const card = recipe({
   base: {
     position: "fixed",
-    bottom: themeVars.spacing.x6,
+    bottom: themeVars.space[24],
     zIndex: 8000,
     display: "flex",
     flexDirection: "column",
     width: 380,
-    maxWidth: `calc(100vw - ${themeVars.spacing.x6} * 2)`,
+    maxWidth: `calc(100vw - ${themeVars.space[24]} * 2)`,
     maxHeight: "70vh",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.modal,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.navigationShadow.gnb,
     fontFamily: themeVars.font.family,
     color: semanticColorRoles.text.primary,
     overflow: "hidden",
@@ -32,8 +32,8 @@ export const card = recipe({
   },
   variants: {
     position: {
-      "bottom-right": { right: themeVars.spacing.x6 },
-      "bottom-left": { left: themeVars.spacing.x6 },
+      "bottom-right": { right: themeVars.space[24] },
+      "bottom-left": { left: themeVars.space[24] },
     },
     closing: {
       true: { opacity: 0, transform: "translateY(16px)" },

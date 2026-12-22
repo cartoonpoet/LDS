@@ -27,7 +27,8 @@ const PlusIcon = () => (
  * | `items` | `TabItem[]` | **필수** | 탭 아이템 목록 `{ value, label, badge? }` |
  * | `value` | `string` | - | 현재 활성화된 값 |
  * | `onChange` | `(value: string) => void` | - | 탭 변경 핸들러 |
- * | `size` | `"large" \| "medium"` | `"large"` | 크기. large=48px, medium=40px |
+ * | `type` | `"basic" \| "line"` | `"basic"` | 모양 (Figma Type: Basic / Line) |
+ * | `size` | `"large" \| "medium"` | `"large"` | 크기 (Basic). large=48px, medium=40px |
  * | `action` | `{ label, icon?, onClick? }` | - | 우측 액션 버튼 (예: 탭 추가) |
  * | `className` | `string` | - | 추가 CSS 클래스 |
  *
@@ -47,6 +48,11 @@ const meta: Meta<typeof Tabs> = {
   decorators: [(Story) => <div className={lightThemeClass} style={{ width: "100%" }}><Story /></div>],
   tags: ["autodocs"],
   argTypes: {
+    type: {
+      control: "select",
+      options: ["basic", "line"],
+      description: "모양 (Figma Type)",
+    },
     size: {
       control: "select",
       options: ["large", "medium"],
@@ -105,6 +111,9 @@ const [tab, setTab] = useState("tab1");
   size="medium"
 />
 
+// Line 탭 (badge는 Count 글자로 표시)
+<Tabs type="line" items={items} value={tab} onChange={setTab} />
+
 // Action 버튼 포함
 <Tabs
   items={items}
@@ -150,6 +159,10 @@ export const BadgeLarge: Story = {
 
 export const BadgeMedium: Story = {
   args: { items: badgeItems, value: "tab1", size: "medium" },
+};
+
+export const Line: Story = {
+  args: { items: badgeItems, value: "tab1", type: "line" },
 };
 
 export const WithAction: Story = {

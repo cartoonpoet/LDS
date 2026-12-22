@@ -23,12 +23,12 @@ export const card = recipe({
     bottom: "100%",
     left: "50%",
     transform: "translateX(-50%)",
-    marginBottom: themeVars.spacing.x2,
+    marginBottom: themeVars.space[8],
     zIndex: 1100,
     display: "flex",
     flexDirection: "column",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
+    borderRadius: themeVars.radius[6],
     boxShadow: themeVars.shadow.raised,
     overflow: "hidden",
     animation: `${slideFromBottom} ${themeVars.duration.base} ${themeVars.easing.standard}`,
@@ -47,10 +47,10 @@ export const card = recipe({
 export const header = style({
   display: "flex",
   alignItems: "center",
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   height: 45,
   backgroundColor: grayPalette[800],
-  borderRadius: `${themeVars.radius.md} ${themeVars.radius.md} 0 0`,
+  borderRadius: `${themeVars.radius[6]} ${themeVars.radius[6]} 0 0`,
 });
 
 export const headerText = style({
@@ -66,14 +66,14 @@ export const body = style({
   display: "flex",
   alignItems: "center",
   gap: 0,
-  padding: `${themeVars.spacing.x4} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[16]} ${themeVars.space[16]}`,
 });
 
 /* ─── single step ─── */
 export const step = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
@@ -83,7 +83,7 @@ export const stepIcon = style({
   justifyContent: "center",
   width: 38,
   height: 38,
-  borderRadius: themeVars.radius.md,
+  borderRadius: themeVars.radius[6],
   backgroundColor: opacityPalette.light,
   flexShrink: 0,
 });
@@ -106,5 +106,5 @@ export const stepArrow = style({
   height: 20,
   flexShrink: 0,
   color: grayPalette[800],
-  margin: `0 ${themeVars.spacing.x1}`,
+  margin: `0 ${themeVars.space[4]}`,
 });

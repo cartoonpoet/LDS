@@ -14,7 +14,7 @@ export const root = recipe({
   base: {
     display: "inline-flex",
     flexDirection: "column",
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     fontFamily: themeVars.font.family,
     overflow: "hidden",
     pointerEvents: "none",
@@ -55,7 +55,7 @@ export const body = style({
   padding: "7px 10px",
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 /* ─── single data row ─── */

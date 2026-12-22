@@ -16,8 +16,8 @@ import { Box } from ".";
  * ### Props
  * | Prop | Type | Default | Description |
  * |------|------|---------|-------------|
- * | `p` | `"x1" \| ... \| "x6"` | - | 사방 패딩 토큰 |
- * | `px` / `py` | `"x1" \| ... \| "x6"` | - | 축별 패딩 (p보다 우선) |
+ * | `p` | `0 \| 2 \| 4 \| ... \| 48` (Figma space/N) | - | 사방 패딩 토큰 |
+ * | `px` / `py` | `0 \| 2 \| 4 \| ... \| 48` (Figma space/N) | - | 축별 패딩 (p보다 우선) |
  * | `bg` | `"page" \| "canvas" \| "subtle" \| "raised"` | - | surface 역할 배경 |
  * | `radius` | `"sm" \| "md" \| "lg"` | - | 라운드 토큰 (4/6/8px) |
  * | `border` | `boolean` | `false` | 1px border.subtle 테두리 |
@@ -29,7 +29,7 @@ const meta: Meta<typeof Box> = {
   decorators: [(Story) => <div className={lightThemeClass}><Story /></div>],
   tags: ["autodocs"],
   argTypes: {
-    p: { control: "select", options: ["x1", "x2", "x3", "x4", "x5", "x6"] },
+    p: { control: "select", options: [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48] },
     bg: { control: "select", options: ["page", "canvas", "subtle", "raised"] },
     radius: { control: "select", options: ["sm", "md", "lg"] },
   },
@@ -39,24 +39,24 @@ type Story = StoryObj<typeof Box>;
 
 export const TemplateCode: Story = {
   name: "Template Code",
-  args: { p: "x4", bg: "canvas", radius: "md", border: true },
+  args: { p: 16, bg: "canvas", radius: 6, border: true },
   parameters: {
     docs: {
       source: {
         code: `import { Box } from "@lawkit/ui";
 
 // 카드형 영역 — 패딩/배경/라운드/테두리를 토큰으로
-<Box p="x4" bg="canvas" radius="md" border>
+<Box p={16} bg="canvas" radius={6} border>
   콘텐츠
 </Box>
 
 // 축별 패딩
-<Box px="x5" py="x3" bg="subtle" radius="lg">
+<Box px={20} py={12} bg="subtle" radius={8}>
   좌우 20px / 상하 12px
 </Box>
 
 // 페이지 배경 섹션
-<Box p="x6" bg="page">
+<Box p={24} bg="page">
   섹션 콘텐츠
 </Box>`,
       },
@@ -70,7 +70,7 @@ export const Backgrounds: Story = {
   render: () => (
     <div style={{ display: "flex", gap: 12 }}>
       {(["page", "canvas", "subtle", "raised"] as const).map((bg) => (
-        <Box key={bg} p="x4" bg={bg} radius="md" border style={{ width: 120 }}>
+        <Box key={bg} p={16} bg={bg} radius={6} border style={{ width: 120 }}>
           bg="{bg}"
         </Box>
       ))}
@@ -82,8 +82,8 @@ export const PaddingShowcase: Story = {
   name: "패딩 토큰 비교 (x1~x6)",
   render: () => (
     <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-      {(["x1", "x2", "x3", "x4", "x5", "x6"] as const).map((p) => (
-        <Box key={p} p={p} bg="subtle" radius="sm" border style={{ alignSelf: "flex-start" }}>
+      {([0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48] as const).map((p) => (
+        <Box key={p} p={p} bg="subtle" radius={4} border style={{ alignSelf: "flex-start" }}>
           p="{p}"
         </Box>
       ))}

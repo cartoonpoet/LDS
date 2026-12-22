@@ -18,7 +18,7 @@ export const widget = style({
   flexDirection: "column",
   backgroundColor: semanticColorRoles.surface.canvas,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.md,
+  borderRadius: themeVars.radius[6],
   boxShadow: themeVars.shadow.raised,
   fontFamily: themeVars.font.family,
   overflow: "hidden",
@@ -29,7 +29,7 @@ export const widgetHeader = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  padding: `0 ${themeVars.spacing.x5}`,
+  padding: `0 ${themeVars.space[20]}`,
   height: 64,
   flexShrink: 0,
 });
@@ -37,7 +37,7 @@ export const widgetHeader = style({
 export const headerLeft = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const headerTitle = style({
@@ -111,7 +111,7 @@ export const widgetBodyInner = style({
 });
 
 export const widgetBody = style({
-  padding: themeVars.spacing.x5,
+  padding: themeVars.space[20],
 });
 
 export const widgetBodyFlush = style({
@@ -126,9 +126,9 @@ export const statCell = recipe({
   base: {
     display: "flex",
     flexDirection: "column",
-    gap: themeVars.spacing.x2,
-    padding: themeVars.spacing.x3,
-    borderRadius: themeVars.radius.sm,
+    gap: themeVars.space[8],
+    padding: themeVars.space[12],
+    borderRadius: themeVars.radius[4],
     backgroundColor: `rgba(158, 167, 184, 0.03)`,
     fontFamily: themeVars.font.family,
     flex: 1,
@@ -177,7 +177,7 @@ export const statValue = recipe({
 
 export const statGrid = style({
   display: "flex",
-  gap: themeVars.spacing.x3,
+  gap: themeVars.space[12],
 });
 
 /* ═══════════════════════════════════════════
@@ -187,17 +187,17 @@ export const statGrid = style({
 export const scheduleItem = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
-  padding: themeVars.spacing.x5,
+  gap: themeVars.space[8],
+  padding: themeVars.space[20],
   backgroundColor: semanticColorRoles.surface.canvas,
-  borderRadius: themeVars.radius.md,
+  borderRadius: themeVars.radius[6],
   border: `1px solid ${semanticColorRoles.border.subtle}`,
 });
 
 export const scheduleTop = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const scheduleDate = style({
@@ -231,8 +231,8 @@ export const tableHeader = style({
   height: 38,
   backgroundColor: semanticColorRoles.surface.subtle,
   borderBottom: `1px solid ${semanticColorRoles.border.subtle}`,
-  padding: `0 ${themeVars.spacing.x5}`,
-  gap: themeVars.spacing.x4,
+  padding: `0 ${themeVars.space[20]}`,
+  gap: themeVars.space[16],
 });
 
 export const tableHeaderCell = style({
@@ -246,8 +246,8 @@ export const tableRow = style({
   display: "flex",
   alignItems: "center",
   height: 58,
-  padding: `0 ${themeVars.spacing.x5}`,
-  gap: themeVars.spacing.x4,
+  padding: `0 ${themeVars.space[20]}`,
+  gap: themeVars.space[16],
   borderBottom: `1px solid ${semanticColorRoles.border.subtle}`,
   selectors: {
     "&:last-child": {

@@ -42,9 +42,9 @@ export const root = recipe({
   base: {
     display: "flex",
     alignItems: "flex-start",
-    gap: themeVars.spacing.x2,
-    padding: `${themeVars.spacing.x2} ${themeVars.spacing.x3}`,
-    borderRadius: themeVars.radius.md,
+    gap: themeVars.space[8],
+    padding: `${themeVars.space[8]} ${themeVars.space[12]}`,
+    borderRadius: themeVars.radius[6],
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeMd,
     lineHeight: 1.5,
@@ -61,8 +61,8 @@ export const root = recipe({
     size: {
       small: {
         fontSize: themeVars.font.sizeSm,
-        padding: `${themeVars.spacing.x1} ${themeVars.spacing.x2}`,
-        gap: themeVars.spacing.x1,
+        padding: `${themeVars.space[4]} ${themeVars.space[8]}`,
+        gap: themeVars.space[4],
       },
       medium: {},
     },
@@ -100,7 +100,7 @@ export const content = style({
   minWidth: 0,
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 export const title = style({
@@ -117,7 +117,7 @@ export const description = style({
 export const actions = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
@@ -126,8 +126,8 @@ export const actionButton = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: `${themeVars.spacing.x1} ${themeVars.spacing.x3}`,
-    borderRadius: themeVars.radius.sm,
+    padding: `${themeVars.space[4]} ${themeVars.space[12]}`,
+    borderRadius: themeVars.radius[4],
     border: "none",
     cursor: "pointer",
     fontFamily: themeVars.font.family,
@@ -165,7 +165,7 @@ export const closeButton = style({
   background: "none",
   cursor: "pointer",
   color: semanticColorRoles.text.tertiary,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   transition: `color ${themeVars.duration.base} ${themeVars.easing.standard}, background-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
   selectors: {
     "&:hover": {

@@ -19,10 +19,10 @@ export const inputWrapper = recipe({
   base: {
     display: "flex",
     alignItems: "center",
-    gap: themeVars.spacing.x2,
+    gap: themeVars.space[8],
     width: "100%",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[5],
     border: `1px solid ${semanticColorRoles.field.border}`,
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeMd,
@@ -33,9 +33,9 @@ export const inputWrapper = recipe({
   },
   variants: {
     size: {
-      small: { height: 30, padding: `0 ${themeVars.spacing.x2}` },
+      small: { height: 32, padding: "0 14px", fontSize: themeVars.font.sizeSm },
       medium: { height: 38, padding: "0 14px" },
-      large: { height: 46, padding: "0 14px" },
+      large: { height: 40, padding: "0 14px" },
     },
     open: {
       true: {
@@ -85,7 +85,7 @@ export const input = style({
 export const suffixGroup = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
@@ -109,14 +109,14 @@ export const searchIcon = style({
 export const badgesArea = style({
   display: "flex",
   flexWrap: "wrap",
-  gap: themeVars.spacing.x1,
-  marginTop: themeVars.spacing.x2,
+  gap: themeVars.space[4],
+  marginTop: themeVars.space[8],
 });
 
 export const badge = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 24,
   padding: "0 10px",
   borderRadius: 30,
@@ -154,14 +154,14 @@ export const panel = recipe({
     top: "100%",
     left: 0,
     right: 0,
-    marginTop: themeVars.spacing.x1,
+    marginTop: themeVars.space[4],
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.raised,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.shadow8,
     zIndex: 1000,
     maxHeight: 240,
     overflowY: "auto",
-    padding: `${themeVars.spacing.x1} 0`,
+    padding: `${themeVars.space[4]} 0`,
     animation: `${slideFromTop} ${themeVars.duration.base} ${themeVars.easing.standard}`,
     transition: `transform ${themeVars.duration.base} ${themeVars.easing.standard}, opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,
   },
@@ -180,7 +180,7 @@ export const option = recipe({
     display: "flex",
     alignItems: "center",
     width: "100%",
-    padding: `6px ${themeVars.spacing.x3}`,
+    padding: `6px ${themeVars.space[12]}`,
     minHeight: 32,
     border: "none",
     backgroundColor: "transparent",
@@ -236,7 +236,7 @@ export const footer = style({
 
 /* ─── no results ─── */
 export const noResult = style({
-  padding: `6px ${themeVars.spacing.x3}`,
+  padding: `6px ${themeVars.space[12]}`,
   fontSize: themeVars.font.sizeMd,
   color: semanticColorRoles.text.tertiary,
 });

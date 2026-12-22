@@ -76,9 +76,9 @@ export const card = recipe({
   base: {
     width: 400,
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
+    borderRadius: themeVars.radius[6],
     border: `1px solid ${grayPalette[200]}`,
-    boxShadow: themeVars.shadow.raised,
+    boxShadow: themeVars.shadow.modalShadow.card,
     overflow: "hidden",
     display: "flex",
     flexDirection: "column",
@@ -146,14 +146,14 @@ export const header = style({
   display: "flex",
   alignItems: "flex-start",
   justifyContent: "space-between",
-  padding: `${themeVars.spacing.x4} ${themeVars.spacing.x5}`,
-  gap: themeVars.spacing.x3,
+  padding: `${themeVars.space[16]} ${themeVars.space[20]}`,
+  gap: themeVars.space[12],
 });
 
 export const headerContent = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flex: 1,
   minWidth: 0,
 });
@@ -162,7 +162,7 @@ export const headerBadge = style({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: `1px ${themeVars.spacing.x2}`,
+  padding: `1px ${themeVars.space[8]}`,
   height: 20,
   borderRadius: 17,
   backgroundColor: opacityPalette.primary,
@@ -207,22 +207,22 @@ export const badgesRow = style({
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
-  gap: themeVars.spacing.x1,
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x5}`,
+  gap: themeVars.space[4],
+  padding: `${themeVars.space[12]} ${themeVars.space[20]}`,
 });
 
 /* ─── list group ─── */
 export const listGroup = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x5}`,
+  gap: themeVars.space[8],
+  padding: `${themeVars.space[12]} ${themeVars.space[20]}`,
 });
 
 export const listItem = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const listLabel = style({
@@ -249,8 +249,8 @@ export const listValue = style({
 export const footer = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
-  padding: `${themeVars.spacing.x4} ${themeVars.spacing.x5}`,
+  gap: themeVars.space[8],
+  padding: `${themeVars.space[16]} ${themeVars.space[20]}`,
 });
 
 export const primaryBtn = style({
@@ -259,9 +259,9 @@ export const primaryBtn = style({
   alignItems: "center",
   justifyContent: "center",
   height: 38,
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   backgroundColor: semanticColorRoles.action.primary.default,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   border: "none",
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeMd,
@@ -280,9 +280,9 @@ export const outlineBtn = style({
   alignItems: "center",
   justifyContent: "center",
   height: 38,
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   backgroundColor: "transparent",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   border: `1px solid ${semanticColorRoles.action.primary.default}`,
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeMd,

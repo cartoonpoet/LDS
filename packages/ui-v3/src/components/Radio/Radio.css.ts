@@ -13,7 +13,7 @@ const popAnimation = `${popIn} ${themeVars.duration.fast} ${themeVars.easing.spr
 export const wrapper = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   cursor: "pointer",
   userSelect: "none",
   fontFamily: themeVars.font.family,
@@ -155,10 +155,10 @@ export const label = recipe({
 /* ─── radio group ─── */
 export const group = style({
   display: "flex",
-  gap: themeVars.spacing.x4,
+  gap: themeVars.space[16],
 });
 
 export const groupVertical = style({
   flexDirection: "column",
-  gap: themeVars.spacing.x3,
+  gap: themeVars.space[12],
 });

@@ -16,7 +16,7 @@ import { HStack, VStack } from ".";
  * ### Props
  * | Prop | Type | Default | Description |
  * |------|------|---------|-------------|
- * | `gap` | `"x1" \| "x2" \| "x3" \| "x4" \| "x5" \| "x6"` | - | 자식 간격 (4~24px 토큰) |
+ * | `gap` | `0 \| 2 \| 4 \| ... \| 48` | - | 자식 간격 (Figma space/N 토큰) |
  * | `align` | `"start" \| "center" \| "end" \| "stretch"` | `"stretch"` | 교차축 정렬 (alignItems) |
  * | `justify` | `"start" \| "center" \| "end" \| "between"` | `"start"` | 주축 정렬 (justifyContent) |
  * | `className` | `string` | - | 추가 CSS 클래스 |
@@ -31,7 +31,7 @@ const meta: Meta<typeof HStack> = {
   argTypes: {
     gap: {
       control: "select",
-      options: ["x1", "x2", "x3", "x4", "x5", "x6"],
+      options: [0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48],
       description: "자식 간격. x1=4px, x2=8px, x3=12px, x4=16px, x5=20px, x6=24px",
     },
     align: {
@@ -51,26 +51,26 @@ type Story = StoryObj<typeof HStack>;
 
 export const TemplateCode: Story = {
   name: "Template Code",
-  args: { gap: "x2" },
+  args: { gap: 8 },
   parameters: {
     docs: {
       source: {
         code: `import { HStack, VStack } from "@lawkit/ui";
 
 // 기본 — gap만
-<HStack gap="x2">
+<HStack gap={8}>
   <Button>취소</Button>
   <Button color="primary">확인</Button>
 </HStack>
 
 // 헤더 양끝 배치
-<HStack gap="x3" justify="between" align="center">
+<HStack gap={12} justify="between" align="center">
   <h2>제목</h2>
   <Button>추가</Button>
 </HStack>
 
 // 폼 세로 쌓기
-<VStack gap="x4">
+<VStack gap={16}>
   <Input label="이름" />
   <Input label="이메일" />
   <Button>제출</Button>
@@ -89,7 +89,7 @@ export const TemplateCode: Story = {
 
 export const HStackDefault: Story = {
   name: "HStack — 기본",
-  args: { gap: "x2" },
+  args: { gap: 8 },
   render: (args) => (
     <HStack {...args}>
       <div style={{ padding: "8px 16px", background: "#e0e7ff", borderRadius: 4 }}>Item 1</div>
@@ -119,7 +119,7 @@ export const HStackJustifyBetween: Story = {
 export const VStackDefault: Story = {
   name: "VStack — 기본 (폼 패턴)",
   render: () => (
-    <VStack gap="x3" style={{ width: 300 }}>
+    <VStack gap={12} style={{ width: 300 }}>
       <div style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 4, fontSize: 14 }}>이름 입력</div>
       <div style={{ padding: "8px 12px", border: "1px solid #e2e8f0", borderRadius: 4, fontSize: 14 }}>이메일 입력</div>
       <div style={{ padding: "8px 16px", background: "#6366f1", color: "#fff", borderRadius: 4, fontSize: 14, textAlign: "center" }}>
@@ -132,8 +132,8 @@ export const VStackDefault: Story = {
 export const GapShowcase: Story = {
   name: "Gap 토큰 비교 (x1~x6)",
   render: () => (
-    <VStack gap="x4">
-      {(["x1", "x2", "x3", "x4", "x5", "x6"] as const).map((g) => (
+    <VStack gap={16}>
+      {([0, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48] as const).map((g) => (
         <div key={g}>
           <div style={{ fontSize: 12, color: "#64748b", marginBottom: 4 }}>gap="{g}"</div>
           <HStack gap={g}>
@@ -150,13 +150,13 @@ export const GapShowcase: Story = {
 export const AlignShowcase: Story = {
   name: "Align 비교 (start/center/end/stretch)",
   render: () => (
-    <VStack gap="x4">
+    <VStack gap={16}>
       {(["start", "center", "end", "stretch"] as const).map((a) => (
         <div key={a}>
           <div style={{ fontSize: 12, color: "#64748b", marginBottom: 4 }}>align="{a}"</div>
           <HStack
             align={a}
-            gap="x2"
+            gap={8}
             style={{ height: 60, border: "1px dashed #cbd5e1", borderRadius: 4, padding: "0 8px" }}
           >
             <div style={{ padding: "4px 12px", background: "#e0e7ff", borderRadius: 4 }}>짧음</div>

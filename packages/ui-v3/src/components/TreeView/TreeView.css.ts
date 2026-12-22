@@ -20,7 +20,7 @@ export const row = recipe({
     alignItems: "center",
     cursor: "pointer",
     transition: `background-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     userSelect: "none",
     ":hover": {
       backgroundColor: semanticColorRoles.action.primary.subtle,
@@ -132,13 +132,13 @@ export const levelBadge = recipe({
     height: 16,
     paddingLeft: 4,
     paddingRight: 4,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     fontSize: "11px",
     fontWeight: themeVars.font.weightBold,
     lineHeight: 1,
     whiteSpace: "nowrap",
     flexShrink: 0,
-    marginRight: themeVars.spacing.x1,
+    marginRight: themeVars.space[4],
   },
   variants: {
     color: {
@@ -160,15 +160,15 @@ export const leading = style({
   display: "inline-flex",
   alignItems: "center",
   flexShrink: 0,
-  gap: themeVars.spacing.x1,
-  paddingLeft: themeVars.spacing.x2,
+  gap: themeVars.space[4],
+  paddingLeft: themeVars.space[8],
 });
 
 /* ─── text zone ─── */
 export const textZone = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   flex: 1,
   minWidth: 0,
   overflow: "hidden",

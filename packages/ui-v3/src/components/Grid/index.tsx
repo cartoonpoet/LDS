@@ -4,7 +4,7 @@ import { cx } from "../../lib/cx";
 import * as s from "./Grid.css";
 
 /* ─── Types ─── */
-export type GridGap = keyof typeof themeVars.spacing;
+export type GridGap = keyof typeof themeVars.space;
 
 export interface GridProps extends HTMLAttributes<HTMLDivElement> {
   /** 동일 폭 컬럼 수 — repeat(N, minmax(0, 1fr)) */
@@ -32,9 +32,9 @@ export function Grid({
   const tokenStyle: CSSProperties = {
     gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
   };
-  if (gap) tokenStyle.gap = themeVars.spacing[gap];
-  if (rowGap) tokenStyle.rowGap = themeVars.spacing[rowGap];
-  if (columnGap) tokenStyle.columnGap = themeVars.spacing[columnGap];
+  if (gap !== undefined) tokenStyle.gap = themeVars.space[gap];
+  if (rowGap !== undefined) tokenStyle.rowGap = themeVars.space[rowGap];
+  if (columnGap !== undefined) tokenStyle.columnGap = themeVars.space[columnGap];
 
   return (
     <div className={cx(s.grid, className)} style={{ ...tokenStyle, ...style }} {...rest}>

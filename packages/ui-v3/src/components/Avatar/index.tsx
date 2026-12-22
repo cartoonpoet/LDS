@@ -7,7 +7,7 @@ import * as s from "./Avatar.css";
    ═══════════════════════════════════════════ */
 
 export type AvatarSize = "sm" | "md" | "lg";
-export type AvatarStatus = "online" | "away" | "busy";
+export type AvatarStatus = "online" | "away" | "busy" | "offline";
 export type AvatarColor =
   | "primary"
   | "success"
@@ -27,7 +27,7 @@ export interface AvatarProps extends HTMLAttributes<HTMLDivElement> {
   icon?: ReactNode;
   /** 사이즈 */
   size?: AvatarSize;
-  /** 상태 표시 (online/away/busy) */
+  /** 상태 표시 (online/away/busy/offline) */
   status?: AvatarStatus;
   /** 이니셜 배경 색상 */
   color?: AvatarColor;
@@ -74,7 +74,7 @@ function DefaultSystemIcon({ size }: { size: AvatarSize }) {
  * - **Photo**: `src` 제공 시 이미지 표시
  * - **System**: `system` 플래그로 아이콘 아바타
  * - **Label**: `initials` 제공 시 이니셜 표시
- * - `status`: online(초록) / away(노랑) / busy(빨강) 상태 점
+ * - `status`: online(초록) / away(노랑) / busy(빨강) / offline(회색) 상태 점
  *
  * ```tsx
  * <Avatar src="/photo.jpg" status="online" />

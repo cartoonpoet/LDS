@@ -7,8 +7,8 @@ export const root = recipe({
   base: {
     position: "relative",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.raised,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.modalShadow.card,
     fontFamily: themeVars.font.family,
     color: semanticColorRoles.text.primary,
   },
@@ -30,8 +30,8 @@ export const header = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: themeVars.spacing.x2,
-  padding: `0 ${themeVars.spacing.x4}`,
+  gap: themeVars.space[8],
+  padding: `0 ${themeVars.space[16]}`,
   minHeight: 53,
   borderBottom: `1px solid ${semanticColorRoles.border.subtle}`,
 });
@@ -48,13 +48,13 @@ export const headerTitle = style({
 export const headerActions = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
 /* ─── body area ─── */
 export const body = style({
-  padding: themeVars.spacing.x4,
+  padding: themeVars.space[16],
 });
 
 /* ─── title (inside body) ─── */
@@ -63,20 +63,20 @@ export const title = style({
   fontWeight: themeVars.font.weightMedium,
   color: semanticColorRoles.text.heading,
   lineHeight: 1.22,
-  marginBottom: themeVars.spacing.x1,
+  marginBottom: themeVars.space[4],
 });
 
 /* ─── body text ─── */
 export const bodyText = style({
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightRegular,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
   lineHeight: 1.5,
 });
 
 /* ─── footer area ─── */
 export const footer = style({
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[16]}`,
   borderTop: `1px solid ${semanticColorRoles.border.subtle}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightRegular,

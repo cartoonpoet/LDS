@@ -5,6 +5,7 @@ export const themeVars = createThemeContract({
     accentPrimary: null,
     accentPrimaryHover: null,
     accentPrimaryActive: null,
+    gradientPrimaryTo: null,
     accentSecondary: null,
     accentSecondaryHover: null,
     accentSecondaryActive: null,
@@ -32,24 +33,36 @@ export const themeVars = createThemeContract({
     neutralDisabled: null,
     textPrimary: null,
     textHeading: null,
+    bodyText: null,
     textSecondary: null,
     textMuted: null,
     textDisabled: null,
     textInverse: null,
     focusRing: null
   },
-  spacing: {
-    x1: null,
-    x2: null,
-    x3: null,
-    x4: null,
-    x5: null,
-    x6: null
+  space: {
+    0: null,
+    2: null,
+    4: null,
+    6: null,
+    8: null,
+    12: null,
+    16: null,
+    20: null,
+    24: null,
+    32: null,
+    40: null,
+    48: null
   },
   radius: {
-    sm: null,
-    md: null,
-    lg: null
+    0: null,
+    2: null,
+    4: null,
+    5: null,
+    6: null,
+    8: null,
+    12: null,
+    16: null
   },
   font: {
     family: null,
@@ -63,7 +76,47 @@ export const themeVars = createThemeContract({
   shadow: {
     focus: null,
     raised: null,
-    modal: null
+    modal: null,
+    buttonShadow: {
+      primary: null,
+      secondary: null,
+      success: null,
+      danger: null,
+      warning: null,
+      info: null,
+      dark: null
+    },
+    radiosShadow: {
+      primary: null,
+      success: null,
+      danger: null,
+      info: null,
+      warning: null
+    },
+    modalShadow: {
+      card: null,
+      stickyArea: null,
+      popover: null
+    },
+    variantShadow: {
+      chat: null
+    },
+    app: {
+      shadow1: null,
+      shadow2: null,
+      bottomShadow: null
+    },
+    navigationShadow: {
+      gnb: null
+    },
+    shadow8: null
+  },
+  size: {
+    button: {
+      small: null,
+      medium: null,
+      large: null
+    }
   },
   duration: {
     fast: null,
