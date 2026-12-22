@@ -4,13 +4,15 @@ import * as s from "./Tabs.css";
 
 /* ─── Types ─── */
 export type TabsSize = "large" | "medium";
+/** Figma Tabs Type — Badge·Action은 badge·action prop으로 표현 */
+export type TabsType = "basic" | "line";
 
 export interface TabItem {
   /** 고유 식별 값 */
   value: string;
   /** 탭 텍스트 */
   label: string;
-  /** 뱃지 카운트 (Badge 모드) */
+  /** 뱃지 카운트 (Basic: Badge, Line: Count 글자) */
   badge?: number;
 }
 
@@ -21,7 +23,9 @@ export interface TabsProps {
   value?: string;
   /** 값 변경 핸들러 */
   onChange?: (value: string) => void;
-  /** 크기 */
+  /** 모양 (Figma Type: Basic / Line) */
+  type?: TabsType;
+  /** 크기 (Basic 전용) */
   size?: TabsSize;
   /** 액션 버튼 (예: "Add Tab") */
   action?: {
@@ -38,6 +42,7 @@ export function Tabs({
   items,
   value,
   onChange,
+  type = "basic",
   size = "large",
   action: actionProp,
   className,
@@ -47,13 +52,13 @@ export function Tabs({
   return (
     <div className={cx(s.root, className)}>
       <div className={s.tabRow}>
-        <div className={s.tabList} role="tablist">
-          {activeIndex !== -1 && (
+        <div className={s.tabList({ type })} role="tablist">
+          {type === "basic" && activeIndex !== -1 && (
             <div
               className={s.slidingPill({ size })}
               style={{
-                width: `${100 / items.length}%`,
-                transform: `translateX(${activeIndex * 100}%)`,
+                width: `calc((100% - ${s.BASIC_GAP * (items.length - 1)}px) / ${items.length})`,
+                transform: `translateX(calc(${activeIndex} * (100% + ${s.BASIC_GAP}px)))`,
               }}
               aria-hidden="true"
             />
@@ -65,16 +70,17 @@ export function Tabs({
                 key={item.value}
                 type="button"
                 role="tab"
-                className={s.tabItem({ active: isActive, size })}
+                className={s.tabItem({ type, active: isActive, size })}
                 aria-selected={isActive}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => onChange?.(item.value)}
               >
                 {item.label}
-                {item.badge != null && (
-                  <span className={s.badge({ active: isActive, size })}>
-                    {item.badge}
-                  </span>
+                {item.badge != null && type === "line" && (
+                  <span className={s.lineCount}>{item.badge}</span>
+                )}
+                {item.badge != null && type === "basic" && (
+                  <span className={s.badge({ size })}>{item.badge}</span>
                 )}
               </button>
             );
@@ -95,7 +101,7 @@ export function Tabs({
         )}
       </div>
 
-      <div className={s.indicator} />
+      <div className={s.indicator({ type })} />
     </div>
   );
 }

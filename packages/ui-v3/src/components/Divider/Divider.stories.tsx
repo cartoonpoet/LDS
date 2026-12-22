@@ -43,7 +43,7 @@ export const TemplateCode: Story = {
 <section>아래 콘텐츠</section>
 
 // 수직 구분 (flex 부모 안)
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <span>진행 중 24</span>
   <Divider orientation="vertical" />
   <span>종결 96</span>

@@ -113,6 +113,10 @@ export const Viewer: Story = {
   render: () => <TextStyleSection title="Viewer" styles={textStyles.viewer} />,
 };
 
+export const Compare: Story = {
+  render: () => <TextStyleSection title="Compare" styles={textStyles.compare} />,
+};
+
 export const Mail: Story = {
   render: () => <TextStyleSection title="Mail" styles={textStyles.mail} />,
 };

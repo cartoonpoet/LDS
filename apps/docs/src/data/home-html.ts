@@ -191,7 +191,7 @@ export const DARK_HTML = `<div class="dark-zone" id="darkZone">
       </div>
       <div class="marquee">
         <div class="m-track" id="marqueeA">
-          <a class="m-card pale" href="/foundations"><div class="m-code"><span class="k">$color</span>.accent.500<br><span class="k">$spacing</span>.x4 <span style="opacity:.55">→ 16px</span><br><span class="k">$radius</span>.card <span style="opacity:.55">→ 16px</span></div><div class="m-title">Design Token</div></a>
+          <a class="m-card pale" href="/foundations"><div class="m-code"><span class="k">$color</span>.accent.500<br><span class="k">$space</span>/16 <span style="opacity:.55">→ 16px</span><br><span class="k">$radius</span>.card <span style="opacity:.55">→ 16px</span></div><div class="m-title">Design Token</div></a>
           <a class="m-card blue" href="/foundations/color"><div class="m-swatches"><i style="background:#2151EC"></i><i style="background:#7EA0FF"></i><i style="background:#DFE8FF"></i><i style="background:#16336E"></i></div><div class="m-title">Color</div></a>
           <a class="m-card navy" href="/foundations/typography"><div class="m-type">가A<small>Pretendard</small></div><div class="m-title">Typography</div></a>
           <a class="m-card pale" href="/components/icon"><div class="m-icons">
@@ -204,7 +204,7 @@ export const DARK_HTML = `<div class="dark-zone" id="darkZone">
           <a class="m-card deep" href="/foundations/theming"><div class="m-swatches"><i style="background:#2151EC"></i><i style="background:#1FA45B"></i><i style="background:#7B5CE6"></i><i style="background:#F07A23"></i></div><div class="m-title">Theming</div></a>
           <a class="m-card navy" href="/foundations/spacing"><div class="m-spacing"><i></i><i></i><i></i></div><div class="m-title">Spacing</div></a>
         
-          <a class="m-card pale" href="/foundations"><div class="m-code"><span class="k">$color</span>.accent.500<br><span class="k">$spacing</span>.x4 <span style="opacity:.55">→ 16px</span><br><span class="k">$radius</span>.card <span style="opacity:.55">→ 16px</span></div><div class="m-title">Design Token</div></a>
+          <a class="m-card pale" href="/foundations"><div class="m-code"><span class="k">$color</span>.accent.500<br><span class="k">$space</span>/16 <span style="opacity:.55">→ 16px</span><br><span class="k">$radius</span>.card <span style="opacity:.55">→ 16px</span></div><div class="m-title">Design Token</div></a>
           <a class="m-card blue" href="/foundations/color"><div class="m-swatches"><i style="background:#2151EC"></i><i style="background:#7EA0FF"></i><i style="background:#DFE8FF"></i><i style="background:#16336E"></i></div><div class="m-title">Color</div></a>
           <a class="m-card navy" href="/foundations/typography"><div class="m-type">가A<small>Pretendard</small></div><div class="m-title">Typography</div></a>
           <a class="m-card pale" href="/components/icon"><div class="m-icons">

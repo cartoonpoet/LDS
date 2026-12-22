@@ -12,7 +12,7 @@ export const root = recipe({
   variants: {
     variant: {
       fill: {
-        borderRadius: themeVars.radius.sm,
+        borderRadius: themeVars.radius[4],
         overflow: "hidden",
       },
       outline: {},
@@ -20,7 +20,7 @@ export const root = recipe({
         position: "relative",
         alignItems: "center",
         gap: 0,
-        padding: themeVars.spacing.x1,
+        padding: themeVars.space[4],
         backgroundColor: grayPalette[100],
         borderRadius: 9999,
       },
@@ -39,8 +39,8 @@ export const root = recipe({
 /* ─── sliding pill (segmented variant 전용 — translateX + width로 이동) ─── */
 export const slidingPill = style({
   position: "absolute",
-  top: themeVars.spacing.x1,
-  bottom: themeVars.spacing.x1,
+  top: themeVars.space[4],
+  bottom: themeVars.space[4],
   left: 0,
   borderRadius: 9999,
   backgroundColor: semanticColorRoles.surface.canvas,
@@ -57,7 +57,7 @@ export const item = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x1,
+    gap: themeVars.space[4],
     border: "none",
     cursor: "pointer",
     fontFamily: themeVars.font.family,
@@ -97,12 +97,12 @@ export const item = recipe({
         selectors: {
           "&:first-child": {
             marginLeft: 0,
-            borderTopLeftRadius: themeVars.radius.sm,
-            borderBottomLeftRadius: themeVars.radius.sm,
+            borderTopLeftRadius: themeVars.radius[4],
+            borderBottomLeftRadius: themeVars.radius[4],
           },
           "&:last-child": {
-            borderTopRightRadius: themeVars.radius.sm,
-            borderBottomRightRadius: themeVars.radius.sm,
+            borderTopRightRadius: themeVars.radius[4],
+            borderBottomRightRadius: themeVars.radius[4],
           },
           "&:hover:not([data-active='true'])": {
             backgroundColor: action.primary.subtle,
@@ -112,7 +112,7 @@ export const item = recipe({
       segmented: {
         borderRadius: 9999,
         backgroundColor: "transparent",
-        color: semanticColorRoles.text.secondary,
+        color: semanticColorRoles.text.bodyText,
         border: "1px solid transparent",
         selectors: {
           "&:hover:not([data-active='true'])": {
@@ -124,12 +124,12 @@ export const item = recipe({
     size: {
       small: {
         height: 31,
-        padding: `0 ${themeVars.spacing.x2}`,
+        padding: `0 ${themeVars.space[8]}`,
         fontSize: themeVars.font.sizeSm,
       },
       medium: {
         height: 38,
-        padding: `0 ${themeVars.spacing.x3}`,
+        padding: `0 ${themeVars.space[12]}`,
         fontSize: themeVars.font.sizeMd,
       },
     },

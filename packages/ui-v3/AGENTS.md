@@ -42,7 +42,7 @@ export const root = recipe({
 ```
 
 - variants 있으면 `recipe`, 정적이면 `style`.
-- 자주 쓰는 토큰: 배경 `semanticColorRoles.surface.canvas`, 텍스트 `semanticColorRoles.text.primary`, 테두리 `border.subtle`/`grayPalette[200]`, 액센트 `action.primary.default`, 간격 `themeVars.spacing.x1~x6`, 라운드 `themeVars.radius.sm/md/lg`. 전체 표는 HANDOFF.md 「토큰 참조」 참조.
+- 자주 쓰는 토큰: 배경 `semanticColorRoles.surface.canvas`, 텍스트 `semanticColorRoles.text.primary`, 테두리 `border.subtle`/`grayPalette[200]`, 액센트 `action.primary.default`, 간격 `themeVars.space[0~48]`(Figma space/N), 라운드 `themeVars.radius[0~16]`(Figma radius/N). 전체 표는 HANDOFF.md 「토큰 참조」 참조.
 
 ### 컴포넌트
 

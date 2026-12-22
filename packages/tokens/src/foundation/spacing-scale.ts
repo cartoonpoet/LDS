@@ -1,26 +1,29 @@
-export const spacingScale = {
-  xs: "4px",
-  s: "8px",
-  m: "12px",
-  l: "16px",
-  xl: "20px",
-  xxl: "24px"
-} as const;
-
-export type LdsSpacingTokens = {
-  x1: string;
-  x2: string;
-  x3: string;
-  x4: string;
-  x5: string;
-  x6: string;
+export type LdsSpaceTokens = {
+  0: string;
+  2: string;
+  4: string;
+  6: string;
+  8: string;
+  12: string;
+  16: string;
+  20: string;
+  24: string;
+  32: string;
+  40: string;
+  48: string;
 };
 
-export const defaultSpacingTokens: LdsSpacingTokens = {
-  x1: spacingScale.xs,
-  x2: spacingScale.s,
-  x3: spacingScale.m,
-  x4: spacingScale.l,
-  x5: spacingScale.xl,
-  x6: spacingScale.xxl
+export const defaultSpaceTokens: LdsSpaceTokens = {
+  0: "0px",
+  2: "2px",
+  4: "4px",
+  6: "6px",
+  8: "8px",
+  12: "12px",
+  16: "16px",
+  20: "20px",
+  24: "24px",
+  32: "32px",
+  40: "40px",
+  48: "48px"
 };

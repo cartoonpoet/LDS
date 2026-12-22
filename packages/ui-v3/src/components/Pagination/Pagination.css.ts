@@ -6,7 +6,7 @@ import { semanticColorRoles, themeVars, opacityPalette } from "@lds/tokens";
 export const root = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   fontFamily: themeVars.font.family,
 });
 
@@ -46,7 +46,7 @@ export const numbersTrack = style({
   justifyContent: "center",
   backgroundColor: opacityPalette.light,
   borderRadius: 16,
-  padding: `0 ${themeVars.spacing.x1}`,
+  padding: `0 ${themeVars.space[4]}`,
   height: 28,
   gap: 0,
 });

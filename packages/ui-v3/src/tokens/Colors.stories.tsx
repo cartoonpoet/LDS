@@ -31,7 +31,8 @@ const surfaceRows: { name: string; swatches: Swatch[] }[] = [
 const textRows: { name: string; swatches: Swatch[] }[] = [
   { name: "text.primary", swatches: [{ label: "base", color: semanticColorRoles.text.primary, value: "#000000" }] },
   { name: "text.heading", swatches: [{ label: "base", color: semanticColorRoles.text.heading, value: "#11152a" }] },
-  { name: "text.secondary", swatches: [{ label: "base", color: semanticColorRoles.text.secondary, value: "#000000" }] },
+  { name: "text.bodyText", swatches: [{ label: "base", color: semanticColorRoles.text.bodyText, value: "#000000" }] },
+  { name: "text.secondary", swatches: [{ label: "base", color: semanticColorRoles.text.secondary, value: "#495057" }] },
   { name: "text.tertiary", swatches: [{ label: "base", color: semanticColorRoles.text.tertiary, value: "#626f86" }] },
   { name: "text.disabled", swatches: [{ label: "base", color: semanticColorRoles.text.disabled, value: "#d1d1d1" }] },
   { name: "text.inverse", swatches: [{ label: "base", color: semanticColorRoles.text.inverse, value: "#ffffff" }] },
@@ -50,7 +51,7 @@ const borderRows: { name: string; swatches: Swatch[] }[] = [
   { name: "border.danger", swatches: [{ label: "base", color: semanticColorRoles.border.danger, value: "#ea5455" }] },
   { name: "border.warning", swatches: [{ label: "base", color: semanticColorRoles.border.warning, value: "#f0af23" }] },
   { name: "border.info", swatches: [{ label: "base", color: semanticColorRoles.border.info, value: "#00cfe8" }] },
-  { name: "border.dark", swatches: [{ label: "base", color: semanticColorRoles.border.dark, value: "#4b4b4b" }] },
+  { name: "border.dark", swatches: [{ label: "base", color: semanticColorRoles.border.dark, value: "#4c5469" }] },
 ];
 
 const actionRows: { name: string; swatches: Swatch[] }[] = [
@@ -58,7 +59,7 @@ const actionRows: { name: string; swatches: Swatch[] }[] = [
     name: "action.primary",
     swatches: [
       { label: "default", color: semanticColorRoles.action.primary.default, value: "#2151ec" },
-      { label: "hover", color: semanticColorRoles.action.primary.hover, value: "#2151ec" },
+      { label: "hover", color: semanticColorRoles.action.primary.hover, value: "#1739a5" },
       { label: "active", color: semanticColorRoles.action.primary.active, value: "#1739a5" },
       { label: "subtle", color: semanticColorRoles.action.primary.subtle, value: "rgba(33, 81, 236, 0.12)" },
       { label: "subtleActive", color: semanticColorRoles.action.primary.subtleActive, value: "rgba(23, 57, 165, 0.12)" },
@@ -80,7 +81,7 @@ const statusRows: { name: string; swatches: Swatch[] }[] = [
     name: "status.success",
     swatches: [
       { label: "text", color: semanticColorRoles.status.success.text, value: "#006d38" },
-      { label: "fill", color: semanticColorRoles.status.success.fill, value: "rgba(39, 194, 129, 0.12)" },
+      { label: "fill", color: semanticColorRoles.status.success.fill, value: "rgba(40, 199, 111, 0.12)" },
       { label: "border", color: semanticColorRoles.status.success.border, value: "#28c76f" },
     ],
   },
@@ -88,7 +89,7 @@ const statusRows: { name: string; swatches: Swatch[] }[] = [
     name: "status.danger",
     swatches: [
       { label: "text", color: semanticColorRoles.status.danger.text, value: "#b12a30" },
-      { label: "fill", color: semanticColorRoles.status.danger.fill, value: "rgba(234, 59, 59, 0.12)" },
+      { label: "fill", color: semanticColorRoles.status.danger.fill, value: "rgba(234, 84, 85, 0.12)" },
       { label: "border", color: semanticColorRoles.status.danger.border, value: "#ea5455" },
     ],
   },

@@ -6,7 +6,7 @@ import { semanticColorRoles, themeVars, grayPalette, darkPalette } from "@lds/to
 export const root = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 /* ─── divider between "All" and options ─── */
@@ -21,7 +21,7 @@ export const divider = style({
 export const options = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   flexWrap: "wrap",
   minWidth: 0,
 });
@@ -32,9 +32,9 @@ export const chip = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x1,
+    gap: themeVars.space[4],
     height: 26,
-    padding: `0 ${themeVars.spacing.x2}`,
+    padding: `0 ${themeVars.space[8]}`,
     border: "none",
     borderRadius: 30,
     cursor: "pointer",

@@ -2,6 +2,8 @@ export type LdsColorTokens = {
   accentPrimary: string;
   accentPrimaryHover: string;
   accentPrimaryActive: string;
+  /** Figma color/gradient/primary/0-1 (그라데이션 끝색) */
+  gradientPrimaryTo: string;
   accentSecondary: string;
   accentSecondaryHover: string;
   accentSecondaryActive: string;
@@ -29,6 +31,9 @@ export type LdsColorTokens = {
   neutralDisabled: string;
   textPrimary: string;
   textHeading: string;
+  /** Figma color/theme/body-text (본문 글자) */
+  bodyText: string;
+  /** Figma color/text/secondary */
   textSecondary: string;
   textMuted: string;
   textDisabled: string;
@@ -69,17 +74,17 @@ export const bluePalette = {
 } as const;
 
 export const greenPalette = {
-  100: "rgba(39, 194, 129, 0.12)",
+  100: "rgba(40, 199, 111, 0.12)",
   200: "#28c76f",
   300: "#28c76f",
   400: "#28c76f",
-  500: "#1bc47d",
+  500: "#28c76f",
   600: "#28c76f",
   700: "#006d38"
 } as const;
 
 export const redPalette = {
-  100: "rgba(234, 59, 59, 0.12)",
+  100: "rgba(234, 84, 85, 0.12)",
   200: "#ea5455",
   300: "#ea5455",
   400: "#ea5455",
@@ -122,9 +127,9 @@ export const opacityPalette = {
   primary: "rgba(33, 81, 236, 0.12)",
   secondary: "rgba(130, 134, 139, 0.12)",
   scourtGreen: "rgba(51, 102, 51, 0.12)",
-  success: "rgba(39, 194, 129, 0.12)",
+  success: "rgba(40, 199, 111, 0.12)",
   scourtRed: "rgba(102, 0, 0, 0.12)",
-  danger: "rgba(234, 59, 59, 0.12)",
+  danger: "rgba(234, 84, 85, 0.12)",
   orange: "rgba(253, 126, 20, 0.12)",
   scourtYellow: "rgba(204, 102, 0, 0.12)",
   warning: "rgba(240, 175, 35, 0.12)",
@@ -133,6 +138,18 @@ export const opacityPalette = {
   light: "rgba(158, 167, 184, 0.12)",
   dark: "rgba(76, 84, 105, 0.12)",
   primaryActive: "rgba(23, 57, 165, 0.12)"
+} as const;
+
+export const alphaPalette = {
+  primary3: "rgba(33, 81, 236, 0.03)",
+  secondary3: "rgba(130, 134, 139, 0.03)",
+  success3: "rgba(40, 199, 111, 0.03)",
+  danger3: "rgba(234, 84, 85, 0.03)",
+  warning3: "rgba(240, 175, 35, 0.03)",
+  info3: "rgba(0, 207, 232, 0.03)",
+  dark3: "rgba(76, 84, 105, 0.03)",
+  light3: "rgba(158, 167, 184, 0.03)",
+  dark16: "rgba(76, 84, 105, 0.16)"
 } as const;
 
 export const bootstrapPalette = {
@@ -161,8 +178,9 @@ export const socialPalette = {
 
 export const defaultColorTokens: LdsColorTokens = {
   accentPrimary: "#2151ec",
-  accentPrimaryHover: "#2151ec",
+  accentPrimaryHover: "#1739a5",
   accentPrimaryActive: "#1739a5",
+  gradientPrimaryTo: "#6f8ef3",
   accentSecondary: "#82868b",
   accentSecondaryHover: "#82868b",
   accentSecondaryActive: "#75797e",
@@ -190,7 +208,8 @@ export const defaultColorTokens: LdsColorTokens = {
   neutralDisabled: "#eeeff2",
   textPrimary: "#000000",
   textHeading: "#11152a",
-  textSecondary: "#000000",
+  bodyText: "#000000",
+  textSecondary: "#495057",
   textMuted: "#626f86",
   textDisabled: "#d1d1d1",
   textInverse: "#ffffff",

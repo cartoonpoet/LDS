@@ -10,7 +10,7 @@ export const linkBadge = recipe({
     gap: "4px",
     minHeight: "18px",
     padding: "0 6px",
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     border: "1px solid transparent",
     fontFamily: themeVars.font.family,
     fontSize: "10px",
@@ -70,7 +70,7 @@ export const linkBadge = recipe({
       style: {
         backgroundColor: themeVars.color.neutralSurface,
         borderColor: themeVars.color.neutralBorder,
-        color: themeVars.color.textSecondary
+        color: themeVars.color.bodyText
       }
     },
     {

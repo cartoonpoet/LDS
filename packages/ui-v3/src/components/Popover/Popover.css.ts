@@ -77,7 +77,7 @@ const cardTransition = `transform ${themeVars.duration.base} ${themeVars.easing.
 export const card = recipe({
   base: {
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
+    borderRadius: themeVars.radius[6],
     border: `1px solid ${grayPalette[200]}`,
     boxShadow: themeVars.shadow.raised,
     overflow: "hidden",
@@ -111,7 +111,7 @@ export const card = recipe({
 /* ─── header bar (accent blue) ─── */
 export const header = style({
   backgroundColor: semanticColorRoles.action.primary.default,
-  padding: `${themeVars.spacing.x2} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[8]} ${themeVars.space[16]}`,
   minHeight: 38,
   display: "flex",
   alignItems: "center",
@@ -127,7 +127,7 @@ export const headerTitle = style({
 
 /* ─── body ─── */
 export const body = style({
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x4}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[16]}`,
 });
 
 export const bodyText = style({
@@ -135,7 +135,7 @@ export const bodyText = style({
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightRegular,
   lineHeight: "21px",
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
 });
 
 /* ─── footer (buttons) ─── */
@@ -143,18 +143,18 @@ export const footer = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "flex-end",
-  gap: themeVars.spacing.x2,
-  padding: `0 ${themeVars.spacing.x4} ${themeVars.spacing.x3}`,
+  gap: themeVars.space[8],
+  padding: `0 ${themeVars.space[16]} ${themeVars.space[12]}`,
 });
 
 export const primaryBtn = style({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: `6px ${themeVars.spacing.x4}`,
+  padding: `6px ${themeVars.space[16]}`,
   height: 29,
   backgroundColor: semanticColorRoles.action.primary.default,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   border: "none",
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeSm,
@@ -171,10 +171,10 @@ export const outlineBtn = style({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: `6px ${themeVars.spacing.x4}`,
+  padding: `6px ${themeVars.space[16]}`,
   height: 29,
   backgroundColor: "transparent",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   border: `1px solid ${semanticColorRoles.action.primary.default}`,
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeSm,

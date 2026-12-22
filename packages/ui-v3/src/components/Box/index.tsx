@@ -4,12 +4,12 @@ import { cx } from "../../lib/cx";
 import * as s from "./Box.css";
 
 /* ─── Types ─── */
-export type BoxSpacing = keyof typeof themeVars.spacing;
+export type BoxSpacing = keyof typeof themeVars.space;
 export type BoxBackground = "page" | "canvas" | "subtle" | "raised";
 export type BoxRadius = keyof typeof themeVars.radius;
 
 export interface BoxProps extends HTMLAttributes<HTMLDivElement> {
-  /** 사방 패딩 (디자인 토큰: x1=4px ~ x6=24px) */
+  /** 사방 패딩 (Figma space/N 토큰: 0·2·4·6·8·12·16·20·24·32·40·48) */
   p?: BoxSpacing;
   /** 좌우 패딩 — p보다 우선 */
   px?: BoxSpacing;
@@ -17,7 +17,7 @@ export interface BoxProps extends HTMLAttributes<HTMLDivElement> {
   py?: BoxSpacing;
   /** 배경 (surface 역할 토큰) */
   bg?: BoxBackground;
-  /** 모서리 라운드 (radius 토큰: sm=4px, md=6px, lg=8px) */
+  /** 모서리 라운드 (Figma radius/N 토큰: 0·2·4·5·6·8·12·16) */
   radius?: BoxRadius;
   /** 1px border.subtle 테두리 */
   border?: boolean;
@@ -38,16 +38,16 @@ export function Box({
   ...rest
 }: BoxProps) {
   const tokenStyle: CSSProperties = {};
-  if (p) tokenStyle.padding = themeVars.spacing[p];
-  if (px) {
-    tokenStyle.paddingLeft = themeVars.spacing[px];
-    tokenStyle.paddingRight = themeVars.spacing[px];
+  if (p !== undefined) tokenStyle.padding = themeVars.space[p];
+  if (px !== undefined) {
+    tokenStyle.paddingLeft = themeVars.space[px];
+    tokenStyle.paddingRight = themeVars.space[px];
   }
-  if (py) {
-    tokenStyle.paddingTop = themeVars.spacing[py];
-    tokenStyle.paddingBottom = themeVars.spacing[py];
+  if (py !== undefined) {
+    tokenStyle.paddingTop = themeVars.space[py];
+    tokenStyle.paddingBottom = themeVars.space[py];
   }
-  if (radius) tokenStyle.borderRadius = themeVars.radius[radius];
+  if (radius !== undefined) tokenStyle.borderRadius = themeVars.radius[radius];
 
   return (
     <div

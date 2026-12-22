@@ -114,6 +114,7 @@ export const statusDot = recipe({
       online: { backgroundColor: greenPalette[500] },
       away: { backgroundColor: yellowPalette[200] },
       busy: { backgroundColor: redPalette[200] },
+      offline: { backgroundColor: grayPalette[600] },
     },
     size: {
       sm: { width: 6, height: 6, bottom: -1, right: -1 },

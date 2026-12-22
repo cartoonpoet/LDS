@@ -6,7 +6,7 @@ import { semanticColorRoles, themeVars, grayPalette, greenPalette, redPalette } 
 export const field = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   fontFamily: themeVars.font.family,
 });
 
@@ -20,7 +20,7 @@ export const labelRow = style({
 export const labelGroup = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 export const label = style({
@@ -50,10 +50,10 @@ export const inputWrapper = recipe({
   base: {
     display: "flex",
     alignItems: "center",
-    gap: themeVars.spacing.x2,
+    gap: themeVars.space[8],
     width: "100%",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[5],
     border: `1px solid ${semanticColorRoles.field.border}`,
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeMd,
@@ -64,9 +64,9 @@ export const inputWrapper = recipe({
   },
   variants: {
     size: {
-      small: { height: 30, padding: `0 ${themeVars.spacing.x2}` },
+      small: { height: 32, padding: "0 14px", fontSize: themeVars.font.sizeSm },
       medium: { height: 38, padding: "0 14px" },
-      large: { height: 46, padding: "0 14px" },
+      large: { height: 40, padding: "0 14px" },
     },
     state: {
       default: {
@@ -142,7 +142,7 @@ export const iconSlot = recipe({
 export const suffix = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   flexShrink: 0,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
@@ -154,7 +154,7 @@ export const suffixDivider = style({
   width: 1,
   height: 16,
   backgroundColor: grayPalette[200],
-  marginRight: themeVars.spacing.x1,
+  marginRight: themeVars.space[4],
 });
 
 /* ─── helper text ─── */
@@ -183,11 +183,11 @@ export const multiWrapper = recipe({
     display: "flex",
     alignItems: "flex-start",
     flexWrap: "wrap",
-    gap: themeVars.spacing.x1,
+    gap: themeVars.space[4],
     width: "100%",
     minHeight: 38,
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[5],
     border: `1px solid ${semanticColorRoles.field.border}`,
     padding: "7px 10px",
     boxSizing: "border-box",
@@ -215,7 +215,7 @@ export const multiWrapper = recipe({
 export const badge = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 24,
   padding: "0 10px",
   borderRadius: 30,

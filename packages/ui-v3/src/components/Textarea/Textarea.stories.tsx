@@ -17,7 +17,7 @@ import { InputGroup } from "../Input";
  * | Prop | Type | Default | Description |
  * |------|------|---------|-------------|
  * | `textareaSize` | `"small" \| "medium" \| "large"` | `"medium"` | 사이즈 (패딩) |
- * | `state` | `"default" \| "active" \| "success" \| "warning" \| "disabled"` | `"default"` | 상태 |
+ * | `state` | `"default" \| "active" \| "success" \| "warning" \| "error" \| "disabled"` | `"default"` | 상태 |
  * | `resize` | `"none" \| "vertical"` | `"vertical"` | 리사이즈 제어 |
  * | `showCount` | `boolean` | `false` | 글자수 표시 (`maxLength`와 함께 "n/max") |
  * | `rows` | `number` | `4` | 표시 줄 수 (네이티브) |
@@ -92,6 +92,7 @@ export const States: Story = {
       <Textarea state="active" placeholder="Active" />
       <Textarea state="success" defaultValue="검토 완료된 내용입니다" />
       <Textarea state="warning" defaultValue="필수 항목입니다" />
+      <Textarea state="error" defaultValue="입력 형식이 올바르지 않습니다" />
       <Textarea state="disabled" placeholder="비활성화" />
     </div>
   ),

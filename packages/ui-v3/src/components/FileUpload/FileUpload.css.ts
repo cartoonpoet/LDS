@@ -15,7 +15,7 @@ import {
 /** gradient border 외곽 */
 export const uploadAreaOuter = style({
   padding: 1,
-  borderRadius: themeVars.radius.lg,
+  borderRadius: themeVars.radius[8],
   background: `linear-gradient(to right, ${cyanPalette[200]}, ${semanticColorRoles.action.primary.default})`,
 });
 
@@ -24,10 +24,10 @@ export const uploadAreaInner = style({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  gap: themeVars.spacing.x5,
-  padding: `${themeVars.spacing.x5} ${themeVars.spacing.x6}`,
+  gap: themeVars.space[20],
+  padding: `${themeVars.space[20]} ${themeVars.space[24]}`,
   backgroundColor: semanticColorRoles.surface.canvas,
-  borderRadius: themeVars.radius.md,
+  borderRadius: themeVars.radius[6],
   fontFamily: themeVars.font.family,
 });
 
@@ -36,14 +36,14 @@ export const uploadTextGroup = style({
   display: "flex",
   flexDirection: "column",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   width: "100%",
 });
 
 export const uploadTitle = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightBold,
   lineHeight: "21px",
@@ -61,17 +61,17 @@ export const uploadDescription = style({
 /** 버튼 그룹 */
 export const uploadButtons = style({
   display: "flex",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const attachButton = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 38,
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   border: `1px solid ${grayPalette[600]}`,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   backgroundColor: semanticColorRoles.surface.canvas,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
@@ -87,11 +87,11 @@ export const attachButton = style({
 export const primaryButton = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 38,
-  padding: `0 ${themeVars.spacing.x4}`,
+  padding: `0 ${themeVars.space[16]}`,
   border: "none",
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   backgroundColor: semanticColorRoles.action.primary.default,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightBold,
@@ -107,7 +107,7 @@ export const primaryButton = style({
 /** 첨부 파일 목록 (completed 상태) */
 export const attachedList = style({
   display: "flex",
-  gap: themeVars.spacing.x3,
+  gap: themeVars.space[12],
   width: "100%",
   flexWrap: "wrap",
 });
@@ -121,10 +121,10 @@ export const uploadBasicArea = style({
   display: "flex",
   flexDirection: "column",
   alignItems: "flex-start",
-  gap: themeVars.spacing.x3,
-  padding: themeVars.spacing.x5,
+  gap: themeVars.space[12],
+  padding: themeVars.space[20],
   border: `1.5px dashed ${semanticColorRoles.border.strong}`,
-  borderRadius: themeVars.radius.lg,
+  borderRadius: themeVars.radius[8],
   backgroundColor: semanticColorRoles.surface.subtle,
   fontFamily: themeVars.font.family,
 });
@@ -141,7 +141,7 @@ export const uploadBasicDescription = style({
 export const uploadBasicList = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   width: "100%",
 });
 
@@ -152,7 +152,7 @@ export const uploadBasicList = style({
 export const thumbnail = recipe({
   base: {
     position: "relative",
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     overflow: "hidden",
     border: `1px solid ${semanticColorRoles.border.subtle}`,
     flexShrink: 0,
@@ -194,7 +194,7 @@ export const thumbnailOverlay = style({
   display: "flex",
   flexDirection: "column",
   justifyContent: "space-between",
-  padding: themeVars.spacing.x2,
+  padding: themeVars.space[8],
   opacity: 0,
   transition: `opacity ${themeVars.duration.slow} ${themeVars.easing.standard}`,
   selectors: {
@@ -206,7 +206,7 @@ export const thumbnailOverlay = style({
 
 export const thumbnailActions = style({
   display: "flex",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   justifyContent: "flex-end",
 });
 
@@ -242,9 +242,9 @@ export const fileItem = recipe({
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: themeVars.spacing.x3,
+    padding: themeVars.space[12],
     border: `1px solid ${semanticColorRoles.border.subtle}`,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     backgroundColor: semanticColorRoles.surface.canvas,
     fontFamily: themeVars.font.family,
     transition: `border-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
@@ -267,7 +267,7 @@ export const fileItem = recipe({
 export const fileItemLeft = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   minWidth: 0,
   flex: 1,
 });
@@ -279,7 +279,7 @@ export const fileIconBox = style({
   width: 32,
   height: 32,
   flexShrink: 0,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   backgroundColor: opacityPalette.light,
   color: grayPalette[600],
 });
@@ -331,11 +331,11 @@ export const fileDeleteBtn = style({
 export const badge = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   height: 28,
-  padding: `0 ${themeVars.spacing.x2}`,
+  padding: `0 ${themeVars.space[8]}`,
   border: `1px solid ${semanticColorRoles.border.subtle}`,
-  borderRadius: themeVars.radius.sm,
+  borderRadius: themeVars.radius[4],
   backgroundColor: semanticColorRoles.surface.canvas,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
@@ -360,7 +360,7 @@ export const badgeRemoveBtn = style({
   cursor: "pointer",
   color: grayPalette[500],
   padding: 0,
-  marginLeft: themeVars.spacing.x1,
+  marginLeft: themeVars.space[4],
   transition: `color ${themeVars.duration.base} ${themeVars.easing.standard}`,
   ":hover": {
     color: grayPalette[800],
@@ -376,7 +376,7 @@ export const selectedPill = style({
   alignItems: "center",
   justifyContent: "center",
   height: 18,
-  padding: `0 ${themeVars.spacing.x2}`,
+  padding: `0 ${themeVars.space[8]}`,
   borderRadius: 17,
   backgroundColor: semanticColorRoles.action.primary.default,
   fontSize: themeVars.font.sizeSm,

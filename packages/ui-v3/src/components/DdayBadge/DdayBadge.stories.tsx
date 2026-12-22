@@ -44,7 +44,7 @@ export const TemplateCode: Story = {
 <DdayBadge date="2026-09-15" />
 
 // 기일 리스트에서
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <span>1차 변론기일 · 9. 15.(화) 10:00</span>
   <Spacer />
   <DdayBadge date="2026-09-15" />

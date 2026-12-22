@@ -135,17 +135,17 @@ import { Badge } from "@lawkit/ui";
 import { Box } from "@lawkit/ui";
 
 // 카드형 영역 — 패딩/배경/라운드/테두리를 토큰으로
-<Box p="x4" bg="canvas" radius="md" border>
+<Box p={16} bg="canvas" radius={6} border>
   콘텐츠
 </Box>
 
 // 축별 패딩
-<Box px="x5" py="x3" bg="subtle" radius="lg">
+<Box px={20} py={12} bg="subtle" radius={8}>
   좌우 20px / 상하 12px
 </Box>
 
 // 페이지 배경 섹션
-<Box p="x6" bg="page">
+<Box p={24} bg="page">
   섹션 콘텐츠
 </Box>
 ```
@@ -589,7 +589,7 @@ import { DdayBadge } from "@lawkit/ui";
 <DdayBadge date="2026-09-15" />
 
 // 기일 리스트에서
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <span>1차 변론기일 · 9. 15.(화) 10:00</span>
   <Spacer />
   <DdayBadge date="2026-09-15" />
@@ -607,7 +607,7 @@ import { Divider } from "@lawkit/ui";
 <section>아래 콘텐츠</section>
 
 // 수직 구분 (flex 부모 안)
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <span>진행 중 24</span>
   <Divider orientation="vertical" />
   <span>종결 96</span>
@@ -882,14 +882,14 @@ import { Gnb, Input, Avatar, Icon } from "@lawkit/ui";
 import { Grid } from "@lawkit/ui";
 
 // 통계 카드 3열
-<Grid columns={3} gap="x3">
+<Grid columns={3} gap={12}>
   <Card>진행 중 사건 24</Card>
   <Card>이번 주 기일 6</Card>
   <Card>답변 기한 임박 3</Card>
 </Grid>
 
 // 폼 2단 배치 (행/열 간격 다르게)
-<Grid columns={2} rowGap="x4" columnGap="x6">
+<Grid columns={2} rowGap={16} columnGap={24}>
   <Input label="사건번호" />
   <Input label="사건명" />
   <Input label="재판부" />
@@ -1370,7 +1370,7 @@ const [range, setRange] = useState<[number, number]>([25, 75]);
 import { HStack, Spacer, Button } from "@lawkit/ui";
 
 // 제목 왼쪽, 버튼 오른쪽 끝
-<HStack gap="x3" align="center">
+<HStack gap={12} align="center">
   <h2>사건 목록</h2>
   <Spacer />
   <Button>+ 사건 등록</Button>
@@ -1401,19 +1401,19 @@ import { Spinner } from "@lawkit/ui";
 import { HStack, VStack } from "@lawkit/ui";
 
 // 기본 — gap만
-<HStack gap="x2">
+<HStack gap={8}>
   <Button>취소</Button>
   <Button color="primary">확인</Button>
 </HStack>
 
 // 헤더 양끝 배치
-<HStack gap="x3" justify="between" align="center">
+<HStack gap={12} justify="between" align="center">
   <h2>제목</h2>
   <Button>추가</Button>
 </HStack>
 
 // 폼 세로 쌓기
-<VStack gap="x4">
+<VStack gap={16}>
   <Input label="이름" />
   <Input label="이메일" />
   <Button>제출</Button>

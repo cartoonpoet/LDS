@@ -13,7 +13,7 @@ export const root = style({
 
 export const item = style({
   display: "flex",
-  gap: themeVars.spacing.x3,
+  gap: themeVars.space[12],
 });
 
 export const markerColumn = style({
@@ -65,7 +65,7 @@ export const content = style({
   display: "flex",
   flexDirection: "column",
   gap: "2px",
-  paddingBottom: themeVars.spacing.x4,
+  paddingBottom: themeVars.space[16],
   minWidth: 0,
 });
 
@@ -73,7 +73,7 @@ export const date = recipe({
   base: {
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeSm,
-    color: semanticColorRoles.text.secondary,
+    color: semanticColorRoles.text.bodyText,
   },
   variants: {
     status: {
@@ -96,7 +96,7 @@ export const title = recipe({
     status: {
       done: {},
       current: {},
-      upcoming: { color: semanticColorRoles.text.secondary, fontWeight: themeVars.font.weightRegular },
+      upcoming: { color: semanticColorRoles.text.bodyText, fontWeight: themeVars.font.weightRegular },
     },
   },
   defaultVariants: { status: "done" },
@@ -105,5 +105,5 @@ export const title = recipe({
 export const description = style({
   fontFamily: themeVars.font.family,
   fontSize: themeVars.font.sizeSm,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
 });

@@ -31,6 +31,10 @@ const meta: Meta<typeof Tooltip> = {
       control: "select",
       options: ["top", "bottom", "left", "right"],
     },
+    size: {
+      control: "select",
+      options: ["medium", "large"],
+    },
   },
 };
 
@@ -147,6 +151,19 @@ export const TwoRow: Story = {
   render: (args) => (
     <Tooltip {...args}>
       <SampleButton>이법무</SampleButton>
+    </Tooltip>
+  ),
+};
+
+export const Large: Story = {
+  args: {
+    content: "Tooltip large",
+    placement: "right",
+    size: "large",
+  },
+  render: (args) => (
+    <Tooltip {...args}>
+      <SampleButton>Hover</SampleButton>
     </Tooltip>
   ),
 };

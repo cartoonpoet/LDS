@@ -6,7 +6,7 @@ import { semanticColorRoles, themeVars } from "@lds/tokens";
 export const wrapper = style({
   display: "flex",
   flexDirection: "column",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
   width: "100%",
   fontFamily: themeVars.font.family,
 });
@@ -17,7 +17,7 @@ export const textarea = recipe({
     display: "block",
     width: "100%",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[5],
     border: `1px solid ${semanticColorRoles.field.border}`,
     outline: "none",
     fontFamily: themeVars.font.family,
@@ -33,7 +33,7 @@ export const textarea = recipe({
   },
   variants: {
     size: {
-      small: { padding: `6px ${themeVars.spacing.x2}` },
+      small: { padding: `6px ${themeVars.space[8]}` },
       medium: { padding: "8px 14px" },
       large: { padding: "12px 14px" },
     },
@@ -54,6 +54,9 @@ export const textarea = recipe({
         borderColor: semanticColorRoles.border.success,
       },
       warning: {
+        borderColor: semanticColorRoles.border.danger,
+      },
+      error: {
         borderColor: semanticColorRoles.border.danger,
       },
       disabled: {

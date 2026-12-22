@@ -25,15 +25,15 @@ describe("Grid", () => {
   });
 
   it("applies gap token", () => {
-    const { container } = render(<Grid gap="x3">x</Grid>);
-    expect((container.firstChild as HTMLElement).style.gap).toBe(themeVars.spacing.x3);
+    const { container } = render(<Grid gap={12}>x</Grid>);
+    expect((container.firstChild as HTMLElement).style.gap).toBe(themeVars.space[12]);
   });
 
   it("rowGap/columnGap override gap", () => {
-    const { container } = render(<Grid gap="x2" rowGap="x5" columnGap="x1">x</Grid>);
+    const { container } = render(<Grid gap={8} rowGap={20} columnGap={4}>x</Grid>);
     const el = container.firstChild as HTMLElement;
-    expect(el.style.rowGap).toBe(themeVars.spacing.x5);
-    expect(el.style.columnGap).toBe(themeVars.spacing.x1);
+    expect(el.style.rowGap).toBe(themeVars.space[20]);
+    expect(el.style.columnGap).toBe(themeVars.space[4]);
   });
 
   it("merges custom className and style", () => {

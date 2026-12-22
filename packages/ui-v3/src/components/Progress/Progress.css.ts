@@ -71,14 +71,14 @@ export const progressValue = style({
 export const stepBarRoot = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   fontFamily: themeVars.font.family,
 });
 
 export const stepItem = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 export const stepIcon = recipe({
@@ -88,7 +88,7 @@ export const stepIcon = recipe({
     justifyContent: "center",
     width: 38,
     height: 38,
-    borderRadius: themeVars.radius.md,
+    borderRadius: themeVars.radius[6],
     flexShrink: 0,
   },
   variants: {

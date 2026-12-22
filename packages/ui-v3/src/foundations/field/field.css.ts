@@ -6,7 +6,7 @@ import { sprinkles } from "../../styles/sprinkles.css";
 export const fieldRoot = style([
   sprinkles({
     display: "grid",
-    gap: "x1",
+    gap: 4,
     width: "100%"
   })
 ]);
@@ -15,7 +15,7 @@ export const fieldLabelRow = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: themeVars.spacing.x2
+  gap: themeVars.space[8]
 });
 
 export const fieldLabel = style({
@@ -35,7 +35,7 @@ export const fieldCaption = style({
 
 export const fieldRequiredMark = style({
   color: semanticColorRoles.status.danger.text,
-  marginLeft: themeVars.spacing.x1
+  marginLeft: themeVars.space[4]
 });
 
 export const fieldHelperText = recipe({
@@ -72,7 +72,7 @@ export const fieldControlShell = recipe({
     {
       minHeight: "34px",
       border: `1px solid ${semanticColorRoles.field.border}`,
-      borderRadius: themeVars.radius.sm,
+      borderRadius: themeVars.radius[5],
       backgroundColor: semanticColorRoles.field.background,
       transition: "border-color 120ms ease, box-shadow 120ms ease, background-color 120ms ease",
       selectors: {
@@ -158,7 +158,7 @@ export const fieldAdornment = style([
     color: semanticColorRoles.field.icon,
     fontFamily: themeVars.font.family,
     fontSize: themeVars.font.sizeSm,
-    paddingInline: themeVars.spacing.x3,
+    paddingInline: themeVars.space[12],
     whiteSpace: "nowrap"
   }
 ]);

@@ -17,8 +17,9 @@ import { EmptyState } from ".";
  * ### Props
  * | Prop | Type | Default | Description |
  * |------|------|---------|-------------|
+ * | `size` | `"medium" \| "small"` | `"medium"` | 크기 (Figma Size) |
  * | `title` | `ReactNode` | (필수) | 제목 |
- * | `icon` | `ReactNode` | - | 상단 아이콘 (44px 내외 권장) |
+ * | `icon` | `ReactNode` | - | 상단 아이콘 (원형 배경 안 Medium 40px · Small 28px) |
  * | `description` | `ReactNode` | - | 보조 설명 |
  * | `action` | `ReactNode` | - | 하단 액션 (Button 등) |
  * | `...rest` | `HTMLAttributes<HTMLDivElement>` | - | 네이티브 div 속성 전달 |
@@ -59,6 +60,9 @@ export const TemplateCode: Story = {
   action={<Button>+ 사건 등록</Button>}
 />
 
+// 작은 영역 (카드·패널 안)
+<EmptyState size="small" icon={<FolderIcon />} title="첨부 파일이 없어요" />
+
 // 제목만 (검색 결과 없음 등)
 <EmptyState title="검색 결과가 없어요" description="다른 키워드로 검색해 보세요." />`,
       },
@@ -70,6 +74,19 @@ export const TemplateCode: Story = {
       title="조회된 사건이 없어요"
       description="필터를 조정하거나 새 사건을 등록하세요."
       action={<Button>+ 사건 등록</Button>}
+    />
+  ),
+};
+
+export const Small: Story = {
+  name: "Small",
+  render: () => (
+    <EmptyState
+      size="small"
+      icon={FolderIcon}
+      title="첨부 파일이 없어요"
+      description="파일을 끌어다 놓거나 추가 버튼을 누르세요."
+      action={<Button size="small" variant="outline">추가</Button>}
     />
   ),
 };

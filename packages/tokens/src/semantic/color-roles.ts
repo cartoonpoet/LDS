@@ -6,6 +6,7 @@ import {
   greenPalette,
   opacityPalette,
   redPalette,
+  alphaPalette,
   scourtPalette,
   yellowPalette
 } from "../foundation/color-palette";
@@ -26,6 +27,7 @@ export const semanticColorRoles = {
   text: {
     primary: t.textPrimary,
     heading: t.textHeading,
+    bodyText: t.bodyText,
     secondary: t.textSecondary,
     tertiary: t.textMuted,
     disabled: t.textDisabled,
@@ -44,7 +46,22 @@ export const semanticColorRoles = {
     danger: t.accentDanger,
     warning: t.accentWarning,
     info: t.accentInfo,
-    dark: "#4b4b4b"
+    dark: t.accentDark,
+    borderLight: grayPalette[200]
+  },
+  tint: {
+    light: alphaPalette.light3,
+    primary: alphaPalette.primary3,
+    info: alphaPalette.info3,
+    warning: alphaPalette.warning3,
+    danger: alphaPalette.danger3,
+    success: alphaPalette.success3,
+    secondary: alphaPalette.secondary3,
+    dark: alphaPalette.dark3,
+    darkActive: alphaPalette.dark16
+  },
+  icon: {
+    default: "#1e1e1e"
   },
   action: {
     primary: {
@@ -209,7 +226,7 @@ export const semanticColorRoles = {
     gradient: {
       primary: {
         from: t.accentPrimary,
-        to: t.accentPrimary,
+        to: t.gradientPrimaryTo,
         hoverFrom: t.accentPrimaryHover,
         hoverTo: t.accentPrimaryHover,
         activeFrom: t.accentPrimaryActive,
@@ -220,7 +237,7 @@ export const semanticColorRoles = {
       },
       secondary: {
         from: t.accentSecondary,
-        to: t.accentSecondary,
+        to: "#9ca0a4",
         hoverFrom: t.accentSecondaryHover,
         hoverTo: t.accentSecondaryHover,
         activeFrom: t.accentSecondaryActive,
@@ -231,7 +248,7 @@ export const semanticColorRoles = {
       },
       success: {
         from: "#28c76f",
-        to: "#28c76f",
+        to: "#48da89",
         hoverFrom: "#28c76f",
         hoverTo: "#28c76f",
         activeFrom: "#006d38",
@@ -242,7 +259,7 @@ export const semanticColorRoles = {
       },
       danger: {
         from: t.accentDanger,
-        to: t.accentDanger,
+        to: "#f08182",
         hoverFrom: t.accentDangerHover,
         hoverTo: t.accentDangerHover,
         activeFrom: t.accentDangerActive,
@@ -253,7 +270,7 @@ export const semanticColorRoles = {
       },
       warning: {
         from: t.accentWarning,
-        to: t.accentWarning,
+        to: "#ffd976",
         hoverFrom: t.accentWarningHover,
         hoverTo: t.accentWarningHover,
         activeFrom: t.accentWarningActive,
@@ -264,7 +281,7 @@ export const semanticColorRoles = {
       },
       info: {
         from: t.accentInfo,
-        to: t.accentInfo,
+        to: "#1ce7ff",
         hoverFrom: t.accentInfoHover,
         hoverTo: t.accentInfoHover,
         activeFrom: t.accentInfoActive,
@@ -275,13 +292,13 @@ export const semanticColorRoles = {
       },
       dark: {
         from: t.accentDark,
-        to: t.accentDark,
+        to: "#787878",
         hoverFrom: t.accentDarkHover,
         hoverTo: t.accentDarkHover,
         activeFrom: t.accentDarkActive,
         activeTo: t.accentDarkActive,
-        disabledFrom: "rgba(75, 75, 75, 0.18)",
-        disabledTo: "rgba(75, 75, 75, 0.18)",
+        disabledFrom: "rgba(76, 84, 105, 0.18)",
+        disabledTo: "rgba(76, 84, 105, 0.18)",
         text: t.textInverse
       },
       neutral: {
@@ -298,7 +315,7 @@ export const semanticColorRoles = {
     }
   },
   field: {
-    label: t.textSecondary,
+    label: t.bodyText,
     text: t.textPrimary,
     placeholder: t.textMuted,
     helper: t.textMuted,

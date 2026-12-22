@@ -16,7 +16,7 @@ export const wrapper = style({
 export const rangeTrigger = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   width: "100%",
   cursor: "pointer",
 });
@@ -60,7 +60,7 @@ export const popover = recipe({
     top: "calc(100% + 6px)",
     left: 0,
     zIndex: 1000,
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     boxShadow: themeVars.shadow.raised,
     animation: `${slideFromTop} ${themeVars.duration.base} ${themeVars.easing.standard}`,
     transition: `transform ${themeVars.duration.base} ${themeVars.easing.standard}, opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,

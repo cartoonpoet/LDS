@@ -22,7 +22,7 @@ export const list = style({
   display: "flex",
   alignItems: "center",
   flexWrap: "wrap",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   margin: 0,
   padding: 0,
   listStyle: "none",
@@ -32,7 +32,7 @@ export const list = style({
 export const item = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
 });
 
 /* ─── link (intermediate item) ─── */
@@ -47,7 +47,7 @@ export const link = style({
     },
     "&:focus-visible": {
       outline: "none",
-      borderRadius: themeVars.radius.sm,
+      borderRadius: themeVars.radius[4],
       boxShadow: themeVars.shadow.focus,
     },
   },

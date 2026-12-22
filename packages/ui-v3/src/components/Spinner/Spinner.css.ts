@@ -71,5 +71,5 @@ export const wrapper = style({
 export const label = style({
   marginLeft: 8,
   fontSize: 14,
-  color: semanticColorRoles.text.secondary,
+  color: semanticColorRoles.text.bodyText,
 });

@@ -20,7 +20,7 @@ export const overlay = recipe({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: themeVars.spacing.x4,
+    padding: themeVars.space[16],
     animation: `${overlayFadeIn} ${themeVars.duration.base} ${themeVars.easing.standard}`,
     transition: `opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,
   },
@@ -47,8 +47,8 @@ export const card = recipe({
     width: "100%",
     maxHeight: "90vh",
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.modal,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.modalShadow.card,
     fontFamily: themeVars.font.family,
     color: semanticColorRoles.text.primary,
     overflow: "hidden",
@@ -78,8 +78,8 @@ export const header = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "space-between",
-  gap: themeVars.spacing.x2,
-  padding: `0 ${themeVars.spacing.x3} 0 ${themeVars.spacing.x6}`,
+  gap: themeVars.space[8],
+  padding: `0 ${themeVars.space[12]} 0 ${themeVars.space[24]}`,
   height: 54,
   backgroundColor: opacityPalette.light,
   flexShrink: 0,
@@ -97,7 +97,7 @@ export const headerTitle = style({
 export const headerActions = style({
   display: "flex",
   alignItems: "center",
-  gap: themeVars.spacing.x2,
+  gap: themeVars.space[8],
   flexShrink: 0,
 });
 
@@ -109,11 +109,11 @@ export const closeButton = style({
   height: 34,
   border: "none",
   backgroundColor: semanticColorRoles.surface.canvas,
-  borderRadius: themeVars.radius.md,
+  borderRadius: themeVars.radius[6],
   cursor: "pointer",
   color: semanticColorRoles.text.primary,
   flexShrink: 0,
-  boxShadow: "0 3px 8px rgba(0, 0, 0, 0.2)",
+  boxShadow: themeVars.shadow.modalShadow.card,
   transition: `background-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
   selectors: {
     "&:hover": {
@@ -128,7 +128,7 @@ export const closeButton = style({
 
 /* ─── body ─── */
 export const body = style({
-  padding: `18px ${themeVars.spacing.x6}`,
+  padding: `18px ${themeVars.space[24]}`,
   overflowY: "auto",
   flex: 1,
   fontSize: themeVars.font.sizeMd,
@@ -143,7 +143,7 @@ export const footer = style({
   alignItems: "center",
   justifyContent: "flex-end",
   gap: 14,
-  padding: `18px ${themeVars.spacing.x6} 21px`,
+  padding: `18px ${themeVars.space[24]} 21px`,
   borderTop: `1px solid ${semanticColorRoles.border.subtle}`,
   flexShrink: 0,
 });

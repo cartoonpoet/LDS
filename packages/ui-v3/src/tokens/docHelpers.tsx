@@ -8,6 +8,7 @@ export type TextStyleValue = {
   fontWeight: string;
   lineHeight: string;
   letterSpacing: string;
+  textDecoration?: string;
 };
 
 export type BrandPresetInput = {
@@ -131,6 +132,7 @@ export function TextSpecimenRow({ name, value }: { name: string; value: TextStyl
           fontWeight: value.fontWeight,
           lineHeight: value.lineHeight,
           letterSpacing: value.letterSpacing,
+          textDecoration: value.textDecoration,
           color: semanticColorRoles.text.heading,
         }}
       >

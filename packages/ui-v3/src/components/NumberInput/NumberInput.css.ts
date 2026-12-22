@@ -16,7 +16,7 @@ export const button = recipe({
     alignItems: "center",
     justifyContent: "center",
     border: "none",
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     backgroundColor: semanticColorRoles.action.primary.default,
     color: semanticColorRoles.text.inverse,
     cursor: "pointer",
@@ -45,7 +45,7 @@ export const button = recipe({
 export const input = recipe({
   base: {
     border: "none",
-    borderRadius: themeVars.radius.sm,
+    borderRadius: themeVars.radius[4],
     backgroundColor: grayPalette[200],
     textAlign: "center",
     fontFamily: themeVars.font.family,

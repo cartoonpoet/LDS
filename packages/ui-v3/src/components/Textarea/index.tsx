@@ -5,7 +5,7 @@ import * as s from "./Textarea.css";
 
 /* ─── Types ─── */
 export type TextareaSize = "small" | "medium" | "large";
-export type TextareaState = "default" | "active" | "success" | "warning" | "disabled";
+export type TextareaState = "default" | "active" | "success" | "warning" | "error" | "disabled";
 export type TextareaResize = "none" | "vertical";
 
 export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
@@ -25,7 +25,7 @@ export interface TextareaProps extends TextareaHTMLAttributes<HTMLTextAreaElemen
  * 여러 줄 텍스트 입력 필드. Input과 동일한 시각 언어를 공유합니다.
  *
  * - `textareaSize`: small / medium / large (패딩 차이)
- * - `state`: default / active / success / warning / disabled
+ * - `state`: default / active / success / warning / error(Figma Form Textarea Error) / disabled
  * - `resize`: none / vertical (기본 vertical)
  * - `showCount`: 글자수 표시 (`maxLength`와 함께 쓰면 "n/max")
  * - InputGroup(label/helperText)과 함께 사용할 수 있습니다.

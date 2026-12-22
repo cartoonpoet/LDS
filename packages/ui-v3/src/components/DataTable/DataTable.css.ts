@@ -25,7 +25,7 @@ export const thead = style({
 
 export const th = style({
   height: 42,
-  padding: `0 ${themeVars.spacing.x6}`,
+  padding: `0 ${themeVars.space[24]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightBold,
   lineHeight: "42px",
@@ -48,7 +48,7 @@ export const thSortable = style({
 export const thInner = style({
   display: "inline-flex",
   alignItems: "center",
-  gap: themeVars.spacing.x1,
+  gap: themeVars.space[4],
 });
 
 export const sortIcon = recipe({
@@ -104,7 +104,7 @@ export const trSelected = style({
 });
 
 export const td = style({
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x6}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[24]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
   lineHeight: "21px",
@@ -138,7 +138,7 @@ export const checkboxCell = style({
   width: 62,
   textAlign: "center",
   verticalAlign: "middle",
-  padding: `0 ${themeVars.spacing.x5}`,
+  padding: `0 ${themeVars.space[20]}`,
 });
 
 export const checkbox = style({
@@ -155,7 +155,7 @@ export const emptyRow = style({
 
 export const emptyCell = style({
   textAlign: "center",
-  padding: `${themeVars.spacing.x6} ${themeVars.spacing.x6}`,
+  padding: `${themeVars.space[24]} ${themeVars.space[24]}`,
   fontSize: themeVars.font.sizeMd,
   fontWeight: themeVars.font.weightMedium,
   color: grayPalette[500],

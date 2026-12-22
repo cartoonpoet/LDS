@@ -10,14 +10,14 @@ export const root = style({
   gap: 0,
   backgroundColor: grayPalette[100],
   borderRadius: 9999,
-  padding: themeVars.spacing.x1,
+  padding: themeVars.space[4],
 });
 
 /* ─── sliding pill (translateX + width로 이동) ─── */
 export const slidingPill = style({
   position: "absolute",
-  top: themeVars.spacing.x1,
-  bottom: themeVars.spacing.x1,
+  top: themeVars.space[4],
+  bottom: themeVars.space[4],
   left: 0,
   borderRadius: 9999,
   backgroundColor: semanticColorRoles.text.inverse,
@@ -34,9 +34,9 @@ export const tab = recipe({
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: themeVars.spacing.x1,
+    gap: themeVars.space[4],
     height: 38,
-    padding: `0 ${themeVars.spacing.x3}`,
+    padding: `0 ${themeVars.space[12]}`,
     border: "none",
     borderRadius: 9999,
     cursor: "pointer",
@@ -45,7 +45,7 @@ export const tab = recipe({
     fontWeight: themeVars.font.weightMedium,
     lineHeight: 1,
     backgroundColor: "transparent",
-    color: semanticColorRoles.text.secondary,
+    color: semanticColorRoles.text.bodyText,
     transition: `background-color ${themeVars.duration.base} ${themeVars.easing.standard}, color ${themeVars.duration.base} ${themeVars.easing.standard}, border-color ${themeVars.duration.base} ${themeVars.easing.standard}`,
     selectors: {
       "&:hover:not(:disabled)": {

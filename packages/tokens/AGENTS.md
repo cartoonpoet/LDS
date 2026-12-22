@@ -27,14 +27,14 @@ semantic은 foundation 팔레트를 역할 이름으로 재노출한다.
 
 ### 소비 방법 (ui-v3 기준)
 
-- 정적 스타일: `themeVars.color.…`, `themeVars.spacing.x1~x6`, `themeVars.radius.sm/md/lg`, `themeVars.shadow.…`, `themeVars.font.…` (CSS 변수 참조 — 테마 전환 대응)
+- 정적 스타일: `themeVars.color.…`, `themeVars.space[0~48]`(Figma space/N), `themeVars.radius[0~16]`(Figma radius/N), `themeVars.shadow.…`, `themeVars.font.…` (CSS 변수 참조 — 테마 전환 대응)
 - 역할 기반: `semanticColorRoles.surface/text/border/action.…`, `textStyles` (foundation 값을 역할명으로 재노출한 상수)
 - 원시 팔레트: `grayPalette`, `bluePalette`, `opacityPalette` 등 (index.ts 참조) — semantic으로 표현 안 될 때만
 - 테마 적용: `lightThemeClass`를 루트 요소에 부착. `ui-v3` 배럴이 `lightThemeClass`/`themeVars`/`createLdsThemeVars`를 re-export하므로 앱은 `@lawkit/ui`만 설치해도 된다.
 
 ### 런타임 테마 (createLdsThemeVars)
 
-- `assignInlineVars` 기반. `LdsThemeInput`은 현재 `color`/`spacing`의 Partial만 받는다.
+- `assignInlineVars` 기반. `LdsThemeInput`은 현재 `color`/`space`의 Partial만 받는다.
 - 소비자는 `<div className={lightThemeClass} style={createLdsThemeVars({ color: {...} })}>`로 브랜드 오버라이드한다.
 
 ### 토큰 추가 절차 (예: color 토큰)

@@ -34,8 +34,8 @@ export const item = recipe({
   base: {
     display: "flex",
     alignItems: "center",
-    gap: themeVars.spacing.x2,
-    padding: `0 ${themeVars.spacing.x4}`,
+    gap: themeVars.space[8],
+    padding: `0 ${themeVars.space[16]}`,
     minHeight: 42,
     backgroundColor: semanticColorRoles.surface.canvas,
     color: grayPalette[800],
@@ -127,7 +127,7 @@ export const trailing = style({
 /* ─── bottom sheet ─── */
 export const bottomSheet = style({
   backgroundColor: semanticColorRoles.surface.canvas,
-  borderRadius: `${themeVars.radius.md} ${themeVars.radius.md} 0 0`,
+  borderRadius: `${themeVars.radius[6]} ${themeVars.radius[6]} 0 0`,
   boxShadow: themeVars.shadow.raised,
   overflow: "hidden",
 });
@@ -135,7 +135,7 @@ export const bottomSheet = style({
 export const dragHandle = style({
   display: "flex",
   justifyContent: "center",
-  padding: `${themeVars.spacing.x2} 0`,
+  padding: `${themeVars.space[8]} 0`,
 });
 
 export const dragHandleBar = style({

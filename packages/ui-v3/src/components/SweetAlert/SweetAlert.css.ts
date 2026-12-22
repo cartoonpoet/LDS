@@ -20,7 +20,7 @@ export const overlay = recipe({
     display: "flex",
     alignItems: "center",
     justifyContent: "center",
-    padding: themeVars.spacing.x4,
+    padding: themeVars.space[16],
     animation: `${overlayFadeIn} ${themeVars.duration.base} ${themeVars.easing.standard}`,
     transition: `opacity ${themeVars.duration.base} ${themeVars.easing.standard}`,
   },
@@ -48,8 +48,8 @@ export const card = recipe({
     width: "100%",
     maxWidth: 512,
     backgroundColor: semanticColorRoles.surface.canvas,
-    borderRadius: themeVars.radius.md,
-    boxShadow: themeVars.shadow.raised,
+    borderRadius: themeVars.radius[6],
+    boxShadow: themeVars.shadow.modalShadow.card,
     fontFamily: themeVars.font.family,
     textAlign: "center",
     overflow: "hidden",
@@ -74,7 +74,7 @@ export const iconWrapper = recipe({
     width: 80,
     height: 80,
     borderRadius: "50%",
-    marginTop: themeVars.spacing.x6,
+    marginTop: themeVars.space[24],
   },
   variants: {
     intent: {
@@ -115,7 +115,7 @@ export const title = style({
   fontWeight: themeVars.font.weightMedium,
   color: semanticColorRoles.text.heading,
   lineHeight: 1.24,
-  padding: `${themeVars.spacing.x4} ${themeVars.spacing.x6} 0`,
+  padding: `${themeVars.space[16]} ${themeVars.space[24]} 0`,
 });
 
 /* ─── body ─── */
@@ -124,7 +124,7 @@ export const body = style({
   fontWeight: themeVars.font.weightRegular,
   color: grayPalette[800],
   lineHeight: 1.5,
-  padding: `${themeVars.spacing.x3} ${themeVars.spacing.x6}`,
+  padding: `${themeVars.space[12]} ${themeVars.space[24]}`,
 });
 
 /* ─── actions ─── */
@@ -132,6 +132,6 @@ export const actions = style({
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  gap: themeVars.spacing.x2,
-  padding: `${themeVars.spacing.x4} ${themeVars.spacing.x6} ${themeVars.spacing.x6}`,
+  gap: themeVars.space[8],
+  padding: `${themeVars.space[16]} ${themeVars.space[24]} ${themeVars.space[24]}`,
 });
