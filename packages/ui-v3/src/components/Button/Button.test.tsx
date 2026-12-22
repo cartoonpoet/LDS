@@ -32,11 +32,11 @@ describe("Button", () => {
     expect(onClick).not.toHaveBeenCalled();
   });
 
-  it("renders iconLeft and iconRight slots", () => {
+  it("renders iconStart and iconEnd slots", () => {
     renderWithUser(
       <Button
-        iconLeft={<span data-testid="left-icon" />}
-        iconRight={<span data-testid="right-icon" />}
+        iconStart={<span data-testid="left-icon" />}
+        iconEnd={<span data-testid="right-icon" />}
       >
         Text
       </Button>,

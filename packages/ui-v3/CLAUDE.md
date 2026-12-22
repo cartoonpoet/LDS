@@ -114,19 +114,40 @@ import { Avatar, AvatarGroup } from "@lawkit/ui";
 ```tsx
 import { Badge } from "@lawkit/ui";
 
-// 기본 (filled / primary)
+// 기본 (fill / angled / medium)
 <Badge>Label</Badge>
 
-// 변형
+// 변형 · 모서리 · 크기
+<Badge variant="soft" shape="rounded">Soft</Badge>
 <Badge variant="outline">Outline</Badge>
-<Badge variant="muted" tone="neutral">Muted</Badge>
+<Badge size="small" shape="rounded">Small</Badge>
 
 // 아이콘 + 닫기 버튼
 <Badge leadingIcon={<MyIcon />}>아이콘</Badge>
 <Badge dismissible onDismiss={handleDismiss}>닫기 가능</Badge>
 
-// 아이콘 전용
+// 아이콘 배지 (아이콘 또는 글자 하나)
 <Badge iconOnly leadingIcon={<MyIcon />} aria-label="알림" />
+<Badge iconOnly shape="rounded">A</Badge>
+```
+
+## BottomInput
+
+```tsx
+import { BottomInput, IconButton, FileAttachBadge } from "@lawkit/ui";
+
+const [text, setText] = useState("");
+
+<BottomInput
+  aria-label="질문"
+  placeholder="질문을 입력해 주세요."
+  value={text}
+  onChange={setText}
+  onSubmit={handleSubmit}
+  toolbar={<EditorToolbar />}
+  attachments={files.map((f) => <FileAttachBadge key={f.name} filename={f.name} onRemove={() => remove(f)} />)}
+  actions={<IconButton size="small" icon={<ClipIcon />} aria-label="파일 첨부" />}
+/>
 ```
 
 ## Box
@@ -184,26 +205,26 @@ import { Breadcrumb } from "@lawkit/ui";
 ```tsx
 import { Button } from "@lawkit/ui";
 
-// 기본 버튼
+// 기본 버튼 (primary)
 <Button>확인</Button>
 
-// Outline 버튼
+// 모양 (Figma Variant)
+<Button variant="neutral">보조</Button>
+<Button variant="subtle">더보기</Button>
 <Button variant="outline">취소</Button>
+<Button variant="primaryOutline">임시 저장</Button>
 
-// 색상 변경
-<Button color="danger">삭제</Button>
-<Button variant="outline" color="secondary">보류</Button>
+// 위험 동작
+<Button danger>삭제</Button>
+<Button variant="subtle" danger>삭제</Button>
 
 // 크기 변경
 <Button size="small">작은 버튼</Button>
 <Button size="large">큰 버튼</Button>
 
 // 아이콘 포함
-<Button iconLeft={<MyIcon />}>아이콘 버튼</Button>
-<Button iconRight={<ArrowIcon />}>다음</Button>
-
-// Pill 모양
-<Button shape="round">라운드</Button>
+<Button iconStart={<MyIcon />}>아이콘 버튼</Button>
+<Button iconEnd={<ArrowIcon />}>다음</Button>
 
 // 비활성화
 <Button disabled>비활성화</Button>
@@ -331,7 +352,7 @@ import { Card, CardHeader, CardBody, CardFooter } from "@lawkit/ui";
   bordered
   headerActions={
     <div style={{ display: "flex", gap: 8 }}>
-      <Button variant="outline" color="secondary" size="small">결재의견 추가</Button>
+      <Button variant="outline" size="small">결재의견 추가</Button>
       <Button size="small">결재하기</Button>
     </div>
   }
@@ -402,17 +423,20 @@ const [checked, setChecked] = useState(false);
 ```tsx
 import { Chip } from "@lawkit/ui";
 
-// 기본
+// 기본 (outline / rounded)
 <Chip>Option 1</Chip>
 
-// 선택 표시 (체크형)
-<Chip checkable selected>선택됨</Chip>
+// 선택 상태 · 모양
+<Chip selected>선택됨</Chip>
+<Chip variant="fill" shape="angled">Fill</Chip>
 
-// 삭제 가능
-<Chip dismissible onDismiss={handleDismiss}>필터</Chip>
+// Option Chip (선택 시 체크 아이콘)
+<Chip checkable selected onClick={toggle}>옵션</Chip>
+<Chip checkable variant="soft">옵션</Chip>
 
-// 아이콘 포함
+// 아이콘 · 삭제
 <Chip leadingIcon={<MyIcon />}>아이콘</Chip>
+<Chip dismissible onDismiss={handleDismiss}>필터</Chip>
 ```
 
 ## ChipsNavigation
@@ -482,6 +506,31 @@ const [open, setOpen] = useState(false);
 </CollapseGroup>
 ```
 
+## ComparisonTable
+
+```tsx
+import { ComparisonTable, ComparisonTableMark } from "@lawkit/ui";
+
+// 원본 · 수정본을 나란히
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+  <ComparisonTable
+    aria-label="원본"
+    rows={[
+      { type: "accordion", lines: 8, onExpand: expandTop },
+      { type: "title", number: 9, content: "제2조 (계약 문서)" },
+      { type: "body", number: 10, content: "1. 본 계약에 첨부된 문서는 본 계약의 일부를 구성한다." },
+      {
+        type: "body",
+        number: 12,
+        change: "deleted",
+        content: <>3. 본 계약의 <ComparisonTableMark change="deleted">본문과</ComparisonTableMark> 내용이 …</>,
+      },
+    ]}
+  />
+  <ComparisonTable aria-label="수정본" rows={revisedRows} />
+</div>
+```
+
 ## Container
 
 ```tsx
@@ -497,6 +546,30 @@ import { Container } from "@lawkit/ui";
 <Container size="sm">
   <article>약관 본문</article>
 </Container>
+```
+
+## CustomOptionButton
+
+```tsx
+import { FormOptionButtonGroup, CustomOptionButton } from "@lawkit/ui";
+
+// 라벨 + 하나만 고르는 선택지 (보안 등급)
+const [level, setLevel] = useState("normal");
+
+<FormOptionButtonGroup
+  label="보안 등급"
+  required
+  items={[
+    { value: "secret", label: "극비", icon: <LockIcon />, variant: "primary" },
+    { value: "security", label: "보안", icon: <ShieldIcon />, variant: "secondary" },
+    { value: "normal", label: "일반", variant: "transparent" },
+  ]}
+  value={level}
+  onChange={setLevel}
+/>
+
+// 버튼 하나만
+<CustomOptionButton variant="secondary" selected>보안</CustomOptionButton>
 ```
 
 ## DataTable
@@ -633,7 +706,7 @@ function MyPage() {
         title="계약 상세"
         footer={
           <>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
             <Button onClick={() => setOpen(false)}>저장</Button>
           </>
         }
@@ -708,6 +781,9 @@ import { EmptyState, Button } from "@lawkit/ui";
   description="필터를 조정하거나 새 사건을 등록하세요."
   action={<Button>+ 사건 등록</Button>}
 />
+
+// 작은 영역 (카드·패널 안)
+<EmptyState size="small" icon={<FolderIcon />} title="첨부 파일이 없어요" />
 
 // 제목만 (검색 결과 없음 등)
 <EmptyState title="검색 결과가 없어요" description="다른 키워드로 검색해 보세요." />
@@ -794,6 +870,41 @@ function MyPage() {
 }
 ```
 
+## FormLabel
+
+```tsx
+import { FormLabel, Input } from "@lawkit/ui";
+
+// 기본
+<FormLabel htmlFor="name">계약명</FormLabel>
+<Input id="name" />
+
+// 필수 + 도움말
+<FormLabel htmlFor="code" required info="영문 대문자와 _만 쓸 수 있어요">코드</FormLabel>
+```
+
+## FormTable
+
+```tsx
+import { FormTable, FormTableRow, Input, Textarea, Switch } from "@lawkit/ui";
+
+<FormTable>
+  {/* 바꿀 수 없는 값은 글자로 */}
+  <FormTableRow label="코드 그룹">요청 유형 (REQ_TYPE)</FormTableRow>
+
+  {/* 입력 칸 · 필수 · 도움말 */}
+  <FormTableRow label="코드명" htmlFor="codeName" required info="화면에 보이는 이름이에요">
+    <Input id="codeName" placeholder="코드명" />
+  </FormTableRow>
+  <FormTableRow label="비고" htmlFor="memo">
+    <Textarea id="memo" rows={1} />
+  </FormTableRow>
+  <FormTableRow label="사용 여부">
+    <Switch checked={used} onCheckedChange={setUsed} />
+  </FormTableRow>
+</FormTable>
+```
+
 ## FullScreenModal
 
 ```tsx
@@ -813,7 +924,7 @@ function MyPage() {
         title="계약서 편집"
         footer={
           <>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
             <Button onClick={() => setOpen(false)}>저장</Button>
           </>
         }
@@ -897,6 +1008,19 @@ import { Grid } from "@lawkit/ui";
 </Grid>
 ```
 
+## IconButton
+
+```tsx
+import { IconButton } from "@lawkit/ui";
+
+// 기본 (subtle / medium)
+<IconButton icon={<SettingsIcon />} aria-label="설정" />
+
+// 색 · 크기
+<IconButton variant="primary" size="small" icon={<PlusIcon />} aria-label="추가" />
+<IconButton variant="neutral" size="xSmall" icon={<CloseIcon />} aria-label="닫기" />
+```
+
 ## IconButtonGroup
 
 ```tsx
@@ -914,6 +1038,21 @@ const [view, setView] = useState("card");
   value={view}
   onChange={setView}
   variant="fill"
+/>
+```
+
+## IconDot
+
+```tsx
+import { IconDot, IconButton } from "@lawkit/ui";
+
+// 새 소식이 있을 때만 점
+<IconDot icon={<BellIcon />} size={24} dot={hasNew} />
+
+// 버튼 안에서 — 새 소식 여부는 이름으로 알려 주기
+<IconButton
+  icon={<IconDot icon={<BellIcon />} size={24} dot={hasNew} />}
+  aria-label={hasNew ? "알림 (새 알림 있음)" : "알림"}
 />
 ```
 
@@ -986,6 +1125,30 @@ import { LinkBadge } from "@lawkit/ui";
 
 // 아이콘 포함
 <LinkBadge href="#" leadingIcon={<MyIcon />}>아이콘</LinkBadge>
+```
+
+## ListDetail
+
+```tsx
+import { ListDetail, ListDetailItem, Input } from "@lawkit/ui";
+
+const [selected, setSelected] = useState("REQ_TYPE");
+
+<ListDetail
+  title="코드 그룹"
+  count={groups.length}
+  search={<Input placeholder="검색" aria-label="코드 그룹 검색" />}
+  list={groups.map((g) => (
+    <ListDetailItem
+      key={g.code}
+      title={g.name}
+      meta={g.code}
+      selected={g.code === selected}
+      onClick={() => setSelected(g.code)}
+    />
+  ))}
+  detail={<CodeGroupDetail code={selected} />}
+/>
 ```
 
 ## ListGroup
@@ -1098,7 +1261,7 @@ function MyPage() {
         title="모달 제목"
         footer={
           <>
-            <Button variant="outline" color="secondary">취소</Button>
+            <Button variant="outline">취소</Button>
             <Button>저장</Button>
           </>
         }
@@ -1218,6 +1381,12 @@ function MyPage() {
       {/* Basic */}
       <Pagination page={page} totalPages={10} onPageChange={setPage} />
 
+      {/* Figma Type */}
+      <Pagination type="numbers" page={page} totalPages={10} onPageChange={setPage} />
+      <Pagination type="iconAndText" previousLabel="이전" nextLabel="다음" page={page} totalPages={10} onPageChange={setPage} />
+      <Pagination type="icons" size="large" page={page} totalPages={10} onPageChange={setPage} />
+      <Pagination type="onlyIcons" page={page} totalPages={10} onPageChange={setPage} />
+
       {/* With Count */}
       <Pagination page={page} totalPages={100} onPageChange={setPage} totalCount={1144} />
 
@@ -1279,6 +1448,24 @@ import { ProgressBar, StepBar } from "@lawkit/ui";
 ]} />
 ```
 
+## ProgressStep
+
+```tsx
+import { ProgressStepper, ProgressStep, Icon } from "@lawkit/ui";
+
+<ProgressStepper
+  steps={[
+    { key: "save", icon: <Icon name="save" />, label: "임시 저장", status: "completed" },
+    { key: "review", icon: <Icon name="users" />, label: "법무검토 중 외 3개", status: "completed" },
+    { key: "confirm", icon: <Icon name="userCheck" />, label: "체결 품의 완료", status: "inProgress" },
+    { key: "sign", icon: <Icon name="signature" />, label: "전자서명 중", status: "scheduled" },
+  ]}
+/>
+
+// 단계 하나만
+<ProgressStep icon={<Icon name="users" />} label="법무 검토" status="inProgress" />
+```
+
 ## Radio
 
 ```tsx
@@ -1311,6 +1498,27 @@ const [selected, setSelected] = useState("a");
   <Radio value="a" label="Small A" />
   <Radio value="b" label="Small B" />
 </RadioGroup>
+```
+
+## SearchSelect
+
+```tsx
+import { SearchSelect } from "@lawkit/ui";
+
+const [system, setSystem] = useState("");
+
+<SearchSelect
+  aria-label="연동 시스템"
+  options={[
+    { value: "erp", label: "ERP" },
+    { value: "groupware", label: "그룹웨어" },
+  ]}
+  value={system}
+  onChange={setSystem}
+/>
+
+// 크기
+<SearchSelect size="small" options={options} aria-label="연동 시스템" />
 ```
 
 ## Skeleton
@@ -1403,7 +1611,7 @@ import { HStack, VStack } from "@lawkit/ui";
 // 기본 — gap만
 <HStack gap={8}>
   <Button>취소</Button>
-  <Button color="primary">확인</Button>
+  <Button>확인</Button>
 </HStack>
 
 // 헤더 양끝 배치
@@ -1553,6 +1761,9 @@ const [tab, setTab] = useState("tab1");
   onChange={setTab}
   size="medium"
 />
+
+// Line 탭 (badge는 Count 글자로 표시)
+<Tabs type="line" items={items} value={tab} onChange={setTab} />
 
 // Action 버튼 포함
 <Tabs

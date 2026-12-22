@@ -75,3 +75,16 @@ export const fieldControl = recipe({
     control: "input"
   }
 });
+
+/* 화면에는 숨기고 스크린리더에만 읽히는 글자 */
+export const visuallyHidden = style({
+  position: "absolute",
+  width: 1,
+  height: 1,
+  margin: -1,
+  padding: 0,
+  overflow: "hidden",
+  clip: "rect(0 0 0 0)",
+  whiteSpace: "nowrap",
+  border: 0,
+});

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Badge } from "../Badge";
+import type { BadgeVariant } from "../Badge";
 import * as styles from "./ApprovalLine.css";
 
 export type ApprovalLineStatus = "pending" | "current" | "approved" | "rejected";
@@ -30,17 +31,10 @@ const statusLabelMap: Record<ApprovalLineStatus, string> = {
   rejected: "반려"
 };
 
-const badgeToneMap: Record<ApprovalLineStatus, "primary" | "neutral"> = {
-  pending: "neutral",
-  current: "primary",
-  approved: "primary",
-  rejected: "neutral"
-};
-
-const badgeVariantMap: Record<ApprovalLineStatus, "filled" | "outline" | "muted"> = {
-  pending: "muted",
-  current: "outline",
-  approved: "filled",
+const badgeVariantMap: Record<ApprovalLineStatus, BadgeVariant> = {
+  pending: "outline",
+  current: "soft",
+  approved: "fill",
   rejected: "outline"
 };
 
@@ -62,7 +56,11 @@ export function ApprovalLine({ ariaLabel = "결재선", direction = "horizontal"
               </div>
               {item.order ? <span aria-label={`결재 순서 ${item.order}`} className={styles.order}>{item.order}</span> : null}
             </div>
-            <Badge tone={badgeToneMap[status]} variant={badgeVariantMap[status]}>{statusLabelMap[status]}</Badge>
+            <Badge
+              shape="rounded"
+              variant={badgeVariantMap[status]}
+              className={status === "rejected" ? styles.rejectedBadge : undefined}
+            >{statusLabelMap[status]}</Badge>
             {item.metadata || item.date ? (
               <div className={styles.meta}>
                 {item.date ? <span>{item.date}</span> : null}

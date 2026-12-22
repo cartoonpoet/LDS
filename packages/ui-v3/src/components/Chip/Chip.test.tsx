@@ -23,3 +23,18 @@ describe("Chip", () => {
     });
   });
 });
+
+describe("Chip checkable (Figma Option Chip)", () => {
+  it("shows a check icon only when selected", () => {
+    const { container, rerender } = render(<Chip checkable>Option</Chip>);
+    expect(container.querySelector("svg")).toBeNull();
+    rerender(<Chip checkable selected>Option</Chip>);
+    expect(container.querySelector("svg")).not.toBeNull();
+  });
+
+  it("ignores leadingIcon when checkable", () => {
+    render(<Chip checkable leadingIcon={<span data-testid="ic" />}>Option</Chip>);
+    expect(screen.queryByTestId("ic")).not.toBeInTheDocument();
+  });
+});
+

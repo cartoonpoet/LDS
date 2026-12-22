@@ -59,7 +59,7 @@ export const TemplateCode: Story = {
           title="계약서 편집"
           footer={
             <>
-              <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
               <Button onClick={() => setOpen(false)}>저장</Button>
             </>
           }
@@ -88,7 +88,7 @@ function MyPage() {
         title="계약서 편집"
         footer={
           <>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
             <Button onClick={() => setOpen(false)}>저장</Button>
           </>
         }
@@ -127,7 +127,7 @@ export const Basic: Story = {
           title="계약서 편집"
           footer={
             <>
-              <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
               <Button onClick={() => setOpen(false)}>저장</Button>
             </>
           }

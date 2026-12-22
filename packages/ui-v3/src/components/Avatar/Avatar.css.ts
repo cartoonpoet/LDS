@@ -106,12 +106,12 @@ export const statusDot = recipe({
   base: {
     position: "absolute",
     borderRadius: "50%",
-    border: `2px solid ${semanticColorRoles.surface.canvas}`,
+    border: `1.5px solid ${semanticColorRoles.surface.canvas}`,
     boxSizing: "content-box",
   },
   variants: {
     status: {
-      online: { backgroundColor: greenPalette[500] },
+      online: { backgroundColor: themeVars.color.accentSuccess },
       away: { backgroundColor: yellowPalette[200] },
       busy: { backgroundColor: redPalette[200] },
       offline: { backgroundColor: grayPalette[600] },

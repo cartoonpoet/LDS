@@ -66,7 +66,7 @@ function MyPage() {
         title="계약 상세"
         footer={
           <>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
             <Button onClick={() => setOpen(false)}>저장</Button>
           </>
         }
@@ -107,7 +107,7 @@ function BasicExample() {
         title="계약 상세"
         footer={
           <>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>
+            <Button variant="outline" onClick={() => setOpen(false)}>
               취소
             </Button>
             <Button onClick={() => setOpen(false)}>저장</Button>

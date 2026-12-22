@@ -21,7 +21,7 @@ function ComponentShowcase() {
         <h4 style={{ margin: "0 0 8px", fontSize: 13, color: "#626f86" }}>Button</h4>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
+          <Button variant="primaryOutline">Outline</Button>
           <Button disabled>Disabled</Button>
           <Button size="small">Small</Button>
         </div>

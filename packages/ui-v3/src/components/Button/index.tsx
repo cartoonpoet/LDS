@@ -3,64 +3,42 @@ import { cx } from "../../lib/cx";
 import * as s from "./Button.css";
 
 /* ─── Types ─── */
-export type ButtonVariant = "default" | "outline";
-export type ButtonColor =
-  | "primary"
-  | "secondary"
-  | "success"
-  | "danger"
-  | "warning"
-  | "info"
-  | "dark"
-  | "neutral";
-export type ButtonShape = "rounded" | "round";
+/** Figma Variant (Primary · Neutral · Subtle · Outline · Primary Outline) */
+export type ButtonVariant = "primary" | "neutral" | "subtle" | "outline" | "primaryOutline";
 export type ButtonSize = "small" | "medium" | "large";
 
-export interface ButtonProps
-  extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
-  /** 버튼 스타일 변형 */
+/* color는 예전 색 prop과 헷갈리지 않게 막는다 (0.3.0부터 variant · danger) */
+export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
+  /** 모양 (Figma Variant) */
   variant?: ButtonVariant;
-  /** 색상 테마 */
-  color?: ButtonColor;
-  /** 모양 (rounded: 5px / round: pill) */
-  shape?: ButtonShape;
-  /** 크기 */
+  /** Figma Button Danger — primary · subtle에 적용 */
+  danger?: boolean;
+  /** 크기 (32 · 38 · 40px) */
   size?: ButtonSize;
-  /** 좌측 아이콘 */
-  iconLeft?: ReactNode;
-  /** 우측 아이콘 */
-  iconRight?: ReactNode;
+  /** 앞 아이콘 (Figma Icon Start) */
+  iconStart?: ReactNode;
+  /** 뒤 아이콘 (Figma Icon End) */
+  iconEnd?: ReactNode;
   /** 버튼 텍스트 */
   children?: ReactNode;
 }
 
 /* ─── Component ─── */
 export function Button({
-  variant = "default",
-  color = "primary",
-  shape = "rounded",
+  variant = "primary",
+  danger = false,
   size = "medium",
-  iconLeft,
-  iconRight,
-  disabled,
+  iconStart,
+  iconEnd,
   className,
   children,
   ...rest
 }: ButtonProps) {
   return (
-    <button
-      type="button"
-      disabled={disabled}
-      className={cx(
-        s.root({ variant, color, shape, size }),
-        disabled && s.disabled,
-        className,
-      )}
-      {...rest}
-    >
-      {iconLeft && <span className={s.iconSlot}>{iconLeft}</span>}
+    <button type="button" className={cx(s.root({ variant, danger, size }), className)} {...rest}>
+      {iconStart && <span className={s.iconSlot}>{iconStart}</span>}
       {children}
-      {iconRight && <span className={s.iconSlot}>{iconRight}</span>}
+      {iconEnd && <span className={s.iconSlot}>{iconEnd}</span>}
     </button>
   );
 }

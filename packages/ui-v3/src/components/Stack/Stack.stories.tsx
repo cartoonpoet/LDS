@@ -60,7 +60,7 @@ export const TemplateCode: Story = {
 // 기본 — gap만
 <HStack gap={8}>
   <Button>취소</Button>
-  <Button color="primary">확인</Button>
+  <Button>확인</Button>
 </HStack>
 
 // 헤더 양끝 배치

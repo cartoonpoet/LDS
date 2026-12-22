@@ -88,7 +88,7 @@ export const TemplateCode: Story = {
   bordered
   headerActions={
     <div style={{ display: "flex", gap: 8 }}>
-      <Button variant="outline" color="secondary" size="small">결재의견 추가</Button>
+      <Button variant="outline" size="small">결재의견 추가</Button>
       <Button size="small">결재하기</Button>
     </div>
   }
@@ -153,8 +153,8 @@ export const WithHeaderActions: Story = {
     bordered: true,
     headerActions: (
       <div style={{ display: "flex", gap: 8 }}>
-        <Button variant="outline" color="secondary" size="small">결재의견 추가</Button>
-        <Button variant="outline" color="secondary" size="small">결재자 추가</Button>
+        <Button variant="outline" size="small">결재의견 추가</Button>
+        <Button variant="outline" size="small">결재자 추가</Button>
         <Button size="small">결재하기</Button>
       </div>
     ),
