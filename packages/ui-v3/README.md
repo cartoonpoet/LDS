@@ -78,9 +78,41 @@ function App() {
 import "@lawkit/ui/style.css";
 ```
 
-## 0.3.0 바뀐 점
+## 0.2.0 바뀐 점
 
-Button · Badge · Chip을 Figma(Law-ai_Design-System) 구조에 맞췄습니다. 예전 props는 남기지 않았으니 아래처럼 바꿔 주세요.
+토큰 이름과 컴포넌트 구조를 Figma(Law-ai_Design-System)에 맞췄습니다. 예전 이름·props는 남기지 않았으니 아래처럼 바꿔 주세요.
+
+### 토큰
+
+**간격** — `themeVars.spacing.xN` → `themeVars.space[N]`
+
+| 예전 | 새 이름 |
+|------|---------|
+| `spacing.x1` · `x2` · `x3` | `space[4]` · `space[8]` · `space[12]` |
+| `spacing.x4` · `x5` · `x6` | `space[16]` · `space[20]` · `space[24]` |
+
+새로 생긴 값: `space[0]` `[2]` `[6]` `[32]` `[40]` `[48]`
+
+**둥글기** — `themeVars.radius.sm` · `md` · `lg` → `radius[4]` · `radius[6]` · `radius[8]` (그 밖에 `[0]` `[2]` `[5]` `[12]` `[16]`)
+
+**레이아웃 props** — `Box` · `HStack` · `VStack` · `Grid`의 `p` · `px` · `py` · `gap` · `rowGap` · `columnGap` · `radius`는 숫자로 넘깁니다.
+
+```tsx
+// 예전
+<HStack gap="x2"><Box p="x4" radius="md" /></HStack>
+// 지금
+<HStack gap={8}><Box p={16} radius={6} /></HStack>
+```
+
+**테마 입력** — `createLdsThemeVars({ spacing })` → `createLdsThemeVars({ space })` (키는 `0`~`48`)
+
+**글자색** — Figma `color/text/secondary`에 맞춰 `themeVars.color.textSecondary`가 `#000`에서 `#495057`로 바뀌었습니다. 본문·라벨 글자처럼 검정이 필요하면 `themeVars.color.bodyText`(Figma `color/theme/body-text`)를 쓰세요.
+
+**반응형** — `sprinkles`의 `desktop` 기준이 1280px에서 1200px(Figma `lg`)로 바뀌었습니다.
+
+### 컴포넌트
+
+Button · Badge · Chip을 Figma 구조에 맞췄습니다. 예전 props는 남기지 않았으니 아래처럼 바꿔 주세요.
 
 **Button** — `color` · `shape`가 없어지고 `variant`가 Figma 5종으로 바뀌었습니다.
 
@@ -113,36 +145,6 @@ Button · Badge · Chip을 Figma(Law-ai_Design-System) 구조에 맞췄습니다
 **Pagination** — 기존 코드는 그대로 동작합니다. `type`(numbers · iconAndText · icons · onlyIcons)과 `size`가 생겼고, `totalCount`를 넣으면 Figma Count처럼 왼쪽에 "총 N건", 가운데에 페이지가 놓입니다.
 
 **새 컴포넌트 (Figma에만 있던 것)** — `IconButton`, `FormLabel`, `FormTable` · `FormTableRow`, `SearchSelect`, `CustomOptionButton` · `FormOptionButtonGroup`, `BottomInput`, `ListDetail` · `ListDetailItem`, `IconDot`, `ProgressStep` · `ProgressStepper`, `ComparisonTable` · `ComparisonTableMark`.
-
-## 0.2.0 바뀐 점
-
-토큰 이름을 Figma(Law-ai_Design-System) 이름에 맞췄습니다. 예전 이름은 남기지 않았으니 아래처럼 바꿔 주세요.
-
-**간격** — `themeVars.spacing.xN` → `themeVars.space[N]`
-
-| 예전 | 새 이름 |
-|------|---------|
-| `spacing.x1` · `x2` · `x3` | `space[4]` · `space[8]` · `space[12]` |
-| `spacing.x4` · `x5` · `x6` | `space[16]` · `space[20]` · `space[24]` |
-
-새로 생긴 값: `space[0]` `[2]` `[6]` `[32]` `[40]` `[48]`
-
-**둥글기** — `themeVars.radius.sm` · `md` · `lg` → `radius[4]` · `radius[6]` · `radius[8]` (그 밖에 `[0]` `[2]` `[5]` `[12]` `[16]`)
-
-**레이아웃 props** — `Box` · `HStack` · `VStack` · `Grid`의 `p` · `px` · `py` · `gap` · `rowGap` · `columnGap` · `radius`는 숫자로 넘깁니다.
-
-```tsx
-// 예전
-<HStack gap="x2"><Box p="x4" radius="md" /></HStack>
-// 지금
-<HStack gap={8}><Box p={16} radius={6} /></HStack>
-```
-
-**테마 입력** — `createLdsThemeVars({ spacing })` → `createLdsThemeVars({ space })` (키는 `0`~`48`)
-
-**글자색** — Figma `color/text/secondary`에 맞춰 `themeVars.color.textSecondary`가 `#000`에서 `#495057`로 바뀌었습니다. 본문·라벨 글자처럼 검정이 필요하면 `themeVars.color.bodyText`(Figma `color/theme/body-text`)를 쓰세요.
-
-**반응형** — `sprinkles`의 `desktop` 기준이 1280px에서 1200px(Figma `lg`)로 바뀌었습니다.
 
 ## Requirements
 
