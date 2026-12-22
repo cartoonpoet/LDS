@@ -22,45 +22,6 @@ import type { ComparisonTableRow } from ".";
  *
  * 줄 안에서 바뀐 낱말은 `<ComparisonTableMark change="added">`로 색을 입힙니다.
  */
-const meta: Meta<typeof ComparisonTable> = {
-  title: "Components/ComparisonTable",
-  component: ComparisonTable,
-  decorators: [(Story) => <div className={lightThemeClass} style={{ padding: 24, background: "#ffffff" }}><Story /></div>],
-  tags: ["autodocs"],
-};
-export default meta;
-type Story = StoryObj<typeof ComparisonTable>;
-
-export const TemplateCode: Story = {
-  name: "Template Code",
-  parameters: {
-    docs: {
-      source: {
-        code: `import { ComparisonTable, ComparisonTableMark } from "@lawkit/ui";
-
-// 원본 · 수정본을 나란히
-<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
-  <ComparisonTable
-    aria-label="원본"
-    rows={[
-      { type: "accordion", lines: 8, onExpand: expandTop },
-      { type: "title", number: 9, content: "제2조 (계약 문서)" },
-      { type: "body", number: 10, content: "1. 본 계약에 첨부된 문서는 본 계약의 일부를 구성한다." },
-      {
-        type: "body",
-        number: 12,
-        change: "deleted",
-        content: <>3. 본 계약의 <ComparisonTableMark change="deleted">본문과</ComparisonTableMark> 내용이 …</>,
-      },
-    ]}
-  />
-  <ComparisonTable aria-label="수정본" rows={revisedRows} />
-</div>`,
-      },
-    },
-  },
-};
-
 const left: ComparisonTableRow[] = [
   { type: "accordion", lines: 8 },
   { type: "title", number: 9, content: "제2조 (계약 문서)" },
@@ -112,6 +73,46 @@ const right: ComparisonTableRow[] = [
   },
   { type: "accordion", lines: 7 },
 ];
+
+const meta: Meta<typeof ComparisonTable> = {
+  title: "Components/ComparisonTable",
+  component: ComparisonTable,
+  args: { rows: right, "aria-label": "수정본" },
+  decorators: [(Story) => <div className={lightThemeClass} style={{ padding: 24, background: "#ffffff" }}><Story /></div>],
+  tags: ["autodocs"],
+};
+export default meta;
+type Story = StoryObj<typeof ComparisonTable>;
+
+export const TemplateCode: Story = {
+  name: "Template Code",
+  parameters: {
+    docs: {
+      source: {
+        code: `import { ComparisonTable, ComparisonTableMark } from "@lawkit/ui";
+
+// 원본 · 수정본을 나란히
+<div style={{ display: "grid", gridTemplateColumns: "1fr 1fr" }}>
+  <ComparisonTable
+    aria-label="원본"
+    rows={[
+      { type: "accordion", lines: 8, onExpand: expandTop },
+      { type: "title", number: 9, content: "제2조 (계약 문서)" },
+      { type: "body", number: 10, content: "1. 본 계약에 첨부된 문서는 본 계약의 일부를 구성한다." },
+      {
+        type: "body",
+        number: 12,
+        change: "deleted",
+        content: <>3. 본 계약의 <ComparisonTableMark change="deleted">본문과</ComparisonTableMark> 내용이 …</>,
+      },
+    ]}
+  />
+  <ComparisonTable aria-label="수정본" rows={revisedRows} />
+</div>`,
+      },
+    },
+  },
+};
 
 /** Figma Comparison Table / Sample */
 export const Sample: Story = {
