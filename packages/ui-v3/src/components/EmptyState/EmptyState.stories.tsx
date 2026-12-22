@@ -86,7 +86,7 @@ export const Small: Story = {
       icon={FolderIcon}
       title="첨부 파일이 없어요"
       description="파일을 끌어다 놓거나 추가 버튼을 누르세요."
-      action={<Button size="small" variant="outline">추가</Button>}
+      action={<Button size="small" variant="primaryOutline">추가</Button>}
     />
   ),
 };

@@ -61,7 +61,7 @@ export const TemplateCode: Story = {
           title="제목"
           footer={
             <>
-              <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
               <Button onClick={() => setOpen(false)}>저장</Button>
             </>
           }
@@ -91,7 +91,7 @@ function MyPage() {
         title="모달 제목"
         footer={
           <>
-            <Button variant="outline" color="secondary">취소</Button>
+            <Button variant="outline">취소</Button>
             <Button>저장</Button>
           </>
         }
@@ -128,7 +128,7 @@ export const Small: Story = {
           title="검토 요청자 수정"
           footer={
             <>
-              <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
               <Button onClick={() => setOpen(false)}>저장</Button>
             </>
           }
@@ -154,7 +154,7 @@ export const Medium: Story = {
           title="참조 수신자 수정"
           footer={
             <>
-              <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+              <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
               <Button onClick={() => setOpen(false)}>저장</Button>
             </>
           }
@@ -245,7 +245,7 @@ export const CompoundPattern: Story = {
             </p>
           </ModalBody>
           <ModalFooter>
-            <Button variant="outline" color="secondary" onClick={() => setOpen(false)}>취소</Button>
+            <Button variant="outline" onClick={() => setOpen(false)}>취소</Button>
             <Button onClick={() => setOpen(false)}>확인</Button>
           </ModalFooter>
         </Modal>

@@ -25,10 +25,11 @@ export { Button } from "./components/Button";
 export type {
   ButtonProps,
   ButtonVariant,
-  ButtonColor,
-  ButtonShape,
   ButtonSize,
 } from "./components/Button";
+
+export { IconButton } from "./components/IconButton";
+export type { IconButtonProps, IconButtonVariant, IconButtonSize } from "./components/IconButton";
 
 export { ButtonGroup } from "./components/ButtonGroup";
 export type {
@@ -158,7 +159,7 @@ export type {
 } from "./components/SweetAlert";
 
 export { Pagination, PaginationCount } from "./components/Pagination";
-export type { PaginationProps } from "./components/Pagination";
+export type { PaginationProps, PaginationType, PaginationSize } from "./components/Pagination";
 
 export { ProgressBar, StepBar } from "./components/Progress";
 export type {
@@ -335,10 +336,10 @@ export type {
 } from "./components/TreeView";
 
 export { Badge } from "./components/Badge";
-export type { BadgeProps } from "./components/Badge";
+export type { BadgeProps, BadgeVariant, BadgeShape, BadgeSize } from "./components/Badge";
 
 export { Chip } from "./components/Chip";
-export type { ChipProps } from "./components/Chip";
+export type { ChipProps, ChipVariant, ChipShape } from "./components/Chip";
 
 export { LinkBadge } from "./components/LinkBadge";
 export type { LinkBadgeProps } from "./components/LinkBadge";
@@ -381,6 +382,52 @@ export type {
 export { sprinkles } from "./styles/sprinkles.css";
 
 /* ─── Utilities ─── */
+/* ─── Figma Law-ai_Design-System 전용 컴포넌트 ─── */
+export { FormLabel } from "./components/FormLabel";
+export type { FormLabelProps } from "./components/FormLabel";
+
+export { FormTable, FormTableRow } from "./components/FormTable";
+export type { FormTableProps, FormTableRowProps } from "./components/FormTable";
+
+export { SearchSelect } from "./components/SearchSelect";
+export type { SearchSelectProps, SearchSelectOption, SearchSelectSize } from "./components/SearchSelect";
+
+export { CustomOptionButton, FormOptionButtonGroup } from "./components/CustomOptionButton";
+export type {
+  CustomOptionButtonProps,
+  CustomOptionButtonVariant,
+  FormOptionButtonGroupProps,
+  FormOptionButtonItem,
+} from "./components/CustomOptionButton";
+
+export { BottomInput } from "./components/BottomInput";
+export type { BottomInputProps } from "./components/BottomInput";
+
+export { ListDetail, ListDetailItem } from "./components/ListDetail";
+export type { ListDetailProps, ListDetailItemProps } from "./components/ListDetail";
+
+export { IconDot } from "./components/IconDot";
+export type { IconDotProps, IconDotSize } from "./components/IconDot";
+
+export { ProgressStep, ProgressStepper } from "./components/ProgressStep";
+export type {
+  ProgressStepProps,
+  ProgressStepStatus,
+  ProgressStepperProps,
+  ProgressStepperStep,
+} from "./components/ProgressStep";
+
+export { ComparisonTable, ComparisonTableMark } from "./components/ComparisonTable";
+export type {
+  ComparisonTableProps,
+  ComparisonTableRow,
+  ComparisonAccordionRow,
+  ComparisonTitleRow,
+  ComparisonBodyRow,
+  ComparisonChange,
+  ComparisonTableMarkProps,
+} from "./components/ComparisonTable";
+
 export { cx } from "./lib/cx";
 
 /* ─── Theme / Tokens (re-exported from @lds/tokens) ─── */

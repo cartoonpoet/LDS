@@ -51,3 +51,35 @@ describe("PaginationCount", () => {
     expect(screen.getByText(/150/)).toBeInTheDocument();
   });
 });
+
+describe("Pagination types (Figma Type)", () => {
+  it("numbers type has no prev/next buttons", () => {
+    renderWithUser(<Pagination type="numbers" page={2} totalPages={5} onPageChange={() => {}} />);
+    expect(screen.queryByLabelText("이전 페이지")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText("다음 페이지")).not.toBeInTheDocument();
+    expect(screen.getByText("2")).toHaveAttribute("aria-current", "page");
+  });
+
+  it("iconAndText type shows previous/next labels and navigates", async () => {
+    const onPageChange = vi.fn();
+    const { user } = renderWithUser(
+      <Pagination type="iconAndText" previousLabel="이전" nextLabel="다음" page={3} totalPages={5} onPageChange={onPageChange} />,
+    );
+    expect(screen.getByText("이전")).toBeInTheDocument();
+    expect(screen.getByText("다음")).toBeInTheDocument();
+    await user.click(screen.getByLabelText("다음 페이지"));
+    expect(onPageChange).toHaveBeenCalledWith(4);
+  });
+
+  it.each(["icons", "onlyIcons"] as const)("%s type keeps prev/next buttons", (type) => {
+    renderWithUser(<Pagination type={type} page={1} totalPages={5} onPageChange={() => {}} />);
+    expect(screen.getByLabelText("이전 페이지")).toBeDisabled();
+    expect(screen.getByLabelText("다음 페이지")).toBeEnabled();
+  });
+
+  it("totalCount renders count before pages", () => {
+    const { container } = renderWithUser(<Pagination page={1} totalPages={5} totalCount={1144} onPageChange={() => {}} />);
+    const nav = container.querySelector("nav")!;
+    expect(nav.firstElementChild).toHaveTextContent("총1,144건");
+  });
+});

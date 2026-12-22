@@ -78,6 +78,42 @@ function App() {
 import "@lawkit/ui/style.css";
 ```
 
+## 0.3.0 바뀐 점
+
+Button · Badge · Chip을 Figma(Law-ai_Design-System) 구조에 맞췄습니다. 예전 props는 남기지 않았으니 아래처럼 바꿔 주세요.
+
+**Button** — `color` · `shape`가 없어지고 `variant`가 Figma 5종으로 바뀌었습니다.
+
+| 예전 | 지금 |
+|------|------|
+| `<Button>` (color primary) | `<Button>` (variant `primary`) |
+| `color="secondary"` | `variant="neutral"` |
+| `variant="outline" color="secondary"` | `variant="outline"` |
+| `variant="outline"` (primary) | `variant="primaryOutline"` |
+| `color="danger"` | `danger` |
+| `color="success"` · `warning` · `info` · `dark` | 없음 (Figma에 없음) |
+| `shape="round"` | 없음 |
+| `iconLeft` · `iconRight` | `iconStart` · `iconEnd` |
+
+새 값: `variant="subtle"`(글자만), `variant="subtle" danger`. 아이콘만 있는 버튼은 새 `IconButton`을 쓰세요.
+
+**Badge** — `tone`이 없어지고 Figma 모양을 고릅니다.
+
+| 예전 | 지금 |
+|------|------|
+| `variant="filled"` | `variant="fill"` |
+| `variant="muted"` | `variant="soft"` |
+| `variant="outline"` | `variant="outline"` (회색 테두리) |
+| `tone="primary"` · `"neutral"` | 없음 |
+
+새 값: `shape="angled" | "rounded"`, `size="medium" | "small"`. 글자 크기가 10px에서 13px(Label md)로 커졌습니다.
+
+**Chip** — `variant="outline" | "soft" | "fill"`, `shape="rounded" | "angled"`가 생겼습니다. 기본 모양이 Figma Outline(파란 테두리)으로 바뀌었고, `checkable`은 Figma Option Chip 모양입니다.
+
+**Pagination** — 기존 코드는 그대로 동작합니다. `type`(numbers · iconAndText · icons · onlyIcons)과 `size`가 생겼고, `totalCount`를 넣으면 Figma Count처럼 왼쪽에 "총 N건", 가운데에 페이지가 놓입니다.
+
+**새 컴포넌트 (Figma에만 있던 것)** — `IconButton`, `FormLabel`, `FormTable` · `FormTableRow`, `SearchSelect`, `CustomOptionButton` · `FormOptionButtonGroup`, `BottomInput`, `ListDetail` · `ListDetailItem`, `IconDot`, `ProgressStep` · `ProgressStepper`, `ComparisonTable` · `ComparisonTableMark`.
+
 ## 0.2.0 바뀐 점
 
 토큰 이름을 Figma(Law-ai_Design-System) 이름에 맞췄습니다. 예전 이름은 남기지 않았으니 아래처럼 바꿔 주세요.

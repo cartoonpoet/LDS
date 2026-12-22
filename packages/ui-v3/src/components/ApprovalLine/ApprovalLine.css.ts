@@ -153,3 +153,14 @@ export const comment = style({
 globalStyle(`${item.classNames.base} strong`, {
   color: semanticColorRoles.text.primary
 });
+
+/* 반려 — 대기(회색 외곽선)와 구분되게 Danger 외곽선 */
+export const rejectedBadge = style({
+  selectors: {
+    /* Badge outline 색보다 먼저 적용되도록 한 단계 올림 */
+    "&&": {
+      borderColor: themeVars.color.accentDanger,
+      color: themeVars.color.accentDanger,
+    },
+  },
+});

@@ -63,6 +63,20 @@ export const semanticColorRoles = {
   icon: {
     default: "#1e1e1e"
   },
+  /* Figma color/filled/* — 버튼 등 채움 색 (기본 · 눌림 · 비활성) */
+  filled: {
+    primaryDefault: t.accentPrimary,
+    primaryActive: t.accentPrimaryActive,
+    /* 테마 색을 따라가도록 18% 섞음 — 기본 테마에서 rgba(33, 81, 236, 0.18) */
+    primaryDisabled: `color-mix(in srgb, ${t.accentPrimary} 18%, transparent)`,
+    secondaryDefault: t.accentSecondary,
+    secondaryActive: t.accentSecondaryActive,
+    secondaryDisabled: `color-mix(in srgb, ${t.accentSecondary} 18%, transparent)`,
+    dangerDefault: t.accentDanger,
+    dangerActive: t.accentDangerActive,
+    darkDefault: t.accentDark,
+    darkActive: t.accentDarkActive
+  },
   action: {
     primary: {
       default: t.accentPrimary,

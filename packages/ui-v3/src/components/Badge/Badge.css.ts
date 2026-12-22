@@ -1,6 +1,6 @@
 import { style } from "@vanilla-extract/css";
 import { recipe } from "@vanilla-extract/recipes";
-import { themeVars } from "@lds/tokens";
+import { opacityPalette, semanticColorRoles, textStyles, themeVars } from "@lds/tokens";
 
 /* ─── dismiss wrapper (닫기 시 fade + width collapse 후 언마운트) ─── */
 export const dismissOuter = recipe({
@@ -24,116 +24,86 @@ export const dismissInner = style({
   minWidth: 0,
 });
 
+/* Figma Badge: Fill · Soft · Outline × Shape(Angled · Rounded) × Size(Medium · Small), Icon Badge 24×24 */
 export const badge = recipe({
   base: {
     display: "inline-flex",
     alignItems: "center",
     justifyContent: "center",
-    gap: "4px",
-    minHeight: "18px",
-    padding: "0 6px",
-    borderRadius: themeVars.radius[4],
+    boxSizing: "border-box",
     border: "1px solid transparent",
-    fontFamily: themeVars.font.family,
-    fontSize: "10px",
-    fontWeight: themeVars.font.weightMedium,
-    lineHeight: 1,
     whiteSpace: "nowrap",
-    boxSizing: "border-box"
   },
   variants: {
     variant: {
-      filled: {},
-      outline: {},
-      muted: {}
+      fill: {
+        backgroundColor: semanticColorRoles.action.primary.default,
+        color: semanticColorRoles.text.inverse,
+      },
+      soft: {
+        backgroundColor: opacityPalette.primary,
+        color: semanticColorRoles.action.primary.default,
+      },
+      outline: {
+        borderColor: semanticColorRoles.border.default,
+        color: semanticColorRoles.text.tertiary,
+      },
     },
-    tone: {
-      primary: {},
-      neutral: {}
+    shape: {
+      angled: { borderRadius: themeVars.radius[4] },
+      rounded: { borderRadius: 999 },
+    },
+    size: {
+      medium: { ...textStyles.label.md, height: 24, gap: themeVars.space[4], padding: "0 9px" },
+      small: { ...textStyles.label.sm, height: 18, gap: 3, padding: `0 ${themeVars.space[6]}` },
     },
     iconOnly: {
-      true: {
-        width: "18px",
-        minWidth: "18px",
-        padding: 0
-      },
-      false: {}
-    }
+      true: { padding: 0 },
+      false: {},
+    },
   },
   compoundVariants: [
-    {
-      variants: { variant: "filled", tone: "primary" },
-      style: {
-        backgroundColor: themeVars.color.accentPrimary,
-        color: themeVars.color.textInverse
-      }
-    },
-    {
-      variants: { variant: "filled", tone: "neutral" },
-      style: {
-        backgroundColor: themeVars.color.accentSecondary,
-        color: themeVars.color.textInverse
-      }
-    },
-    {
-      variants: { variant: "outline", tone: "primary" },
-      style: {
-        backgroundColor: themeVars.color.neutralSurface,
-        borderColor: "#b7c7ff",
-        color: themeVars.color.accentPrimary
-      }
-    },
-    {
-      variants: { variant: "outline", tone: "neutral" },
-      style: {
-        backgroundColor: themeVars.color.neutralSurface,
-        borderColor: themeVars.color.neutralBorder,
-        color: themeVars.color.bodyText
-      }
-    },
-    {
-      variants: { variant: "muted", tone: "primary" },
-      style: {
-        backgroundColor: "#f5f7ff",
-        borderColor: "#dde5ff",
-        color: "#7c8fc9"
-      }
-    },
-    {
-      variants: { variant: "muted", tone: "neutral" },
-      style: {
-        backgroundColor: "#fafbfc",
-        borderColor: "#e7ebf2",
-        color: "#99a3b3"
-      }
-    }
+    { variants: { iconOnly: true, size: "medium" }, style: { ...textStyles.bodyParagraph.smallSemiBold, width: 24, minWidth: 24 } },
+    { variants: { iconOnly: true, size: "small" }, style: { width: 18, minWidth: 18 } },
+    { variants: { iconOnly: true, shape: "rounded" }, style: { borderRadius: "50%" } },
   ],
   defaultVariants: {
-    variant: "filled",
-    tone: "primary",
-    iconOnly: false
-  }
+    variant: "fill",
+    shape: "angled",
+    size: "medium",
+    iconOnly: false,
+  },
 });
 
-export const icon = style({
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  fontSize: "9px",
-  lineHeight: 1
+export const icon = recipe({
+  base: {
+    display: "inline-flex",
+    alignItems: "center",
+    justifyContent: "center",
+    flexShrink: 0,
+  },
+  variants: {
+    size: {
+      medium: { width: 13, height: 13 },
+      small: { width: 10, height: 10 },
+    },
+    iconOnly: {
+      true: { width: 14, height: 14 },
+      false: {},
+    },
+  },
+  defaultVariants: { size: "medium", iconOnly: false },
 });
 
 export const dismissButton = style({
   display: "inline-flex",
   alignItems: "center",
   justifyContent: "center",
-  width: "10px",
-  height: "10px",
+  width: 12,
+  height: 12,
   padding: 0,
   border: 0,
   background: "transparent",
   color: "inherit",
-  fontSize: "10px",
-  lineHeight: 1,
-  cursor: "pointer"
+  cursor: "pointer",
 });

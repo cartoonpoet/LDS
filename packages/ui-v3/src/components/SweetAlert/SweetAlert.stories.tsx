@@ -134,7 +134,7 @@ export const Success: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <Button color="success" onClick={() => setOpen(true)}>Success Alert 열기</Button>
+        <Button onClick={() => setOpen(true)}>Success Alert 열기</Button>
         <SweetAlert
           open={open}
           onClose={() => setOpen(false)}
@@ -156,7 +156,7 @@ export const Danger: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <Button color="danger" onClick={() => setOpen(true)}>Danger Alert 열기</Button>
+        <Button danger onClick={() => setOpen(true)}>Danger Alert 열기</Button>
         <SweetAlert
           open={open}
           onClose={() => setOpen(false)}
@@ -178,7 +178,7 @@ export const Info: Story = {
     const [open, setOpen] = useState(false);
     return (
       <>
-        <Button color="info" onClick={() => setOpen(true)}>Info Alert 열기</Button>
+        <Button onClick={() => setOpen(true)}>Info Alert 열기</Button>
         <SweetAlert
           open={open}
           onClose={() => setOpen(false)}
