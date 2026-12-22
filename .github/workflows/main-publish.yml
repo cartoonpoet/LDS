@@ -5,6 +5,12 @@ on:
     branches:
       - main
 
+# main에 연달아 머지해도 배포가 하나씩 차례로 돈다.
+# 동시에 돌면 둘 다 같은 버전을 만들어, 하나는 실패하고 다른 하나에 두 변경이 섞여 나간다.
+concurrency:
+  group: main-publish
+  cancel-in-progress: false
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -46,7 +52,9 @@ jobs:
       - name: Bump version
         id: version
         run: |
-          CURRENT=$(node -p "require('./packages/ui-v3/package.json').version")
+          # 앞 배포가 main에 올린 버전을 기준으로 올린다 (이 커밋의 package.json은 그 전 버전일 수 있음)
+          git fetch origin main
+          CURRENT=$(git show origin/main:packages/ui-v3/package.json | jq -r .version)
           NEW=$(node -e "
             const [major, minor, patch] = '$CURRENT'.split('.').map(Number);
             const type = '${{ steps.bump.outputs.type }}';
@@ -70,18 +78,29 @@ jobs:
           echo "$LOGS" >> $GITHUB_OUTPUT
           echo "EOF" >> $GITHUB_OUTPUT
 
+      # 이 푸시의 커밋으로 빌드한다 — 버전 커밋을 main에 얹기 전에 빌드해야 그 사이 들어온 머지가 섞이지 않는다
+      - name: Build
+        run: pnpm --filter @lawkit/ui build
+
       - name: Commit & tag
+        env:
+          VERSION: ${{ steps.version.outputs.new_version }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
+          # 버전 커밋은 지금 main 끝에 얹는다
+          git fetch origin main
+          git worktree add ../release origin/main
+          jq --arg v "${VERSION#v}" '.version = $v' ../release/packages/ui-v3/package.json > /tmp/pkg.json && mv /tmp/pkg.json ../release/packages/ui-v3/package.json
+          cd ../release
           git add packages/ui-v3/package.json
-          git commit -m "chore: release ${{ steps.version.outputs.new_version }} [skip ci]"
-          git tag ${{ steps.version.outputs.new_version }}
-          git pull --rebase origin main
-          git push origin main --follow-tags
-
-      - name: Build
-        run: pnpm --filter @lawkit/ui build
+          git commit -m "chore: release $VERSION [skip ci]"
+          # 그 사이 main에 다른 머지가 들어왔으면 그 위로 옮긴다
+          git fetch origin main
+          git rebase origin/main
+          git tag "$VERSION"
+          git push origin HEAD:main
+          git push origin "$VERSION"
 
       - name: Publish to npm
         run: pnpm --filter @lawkit/ui publish --access public --no-git-checks

@@ -7,7 +7,7 @@ import * as s from "./Button.css";
 export type ButtonVariant = "primary" | "neutral" | "subtle" | "outline" | "primaryOutline";
 export type ButtonSize = "small" | "medium" | "large";
 
-/* color는 예전 색 prop과 헷갈리지 않게 막는다 (0.3.0부터 variant · danger) */
+/* color는 예전 색 prop과 헷갈리지 않게 막는다 (0.2.0부터 variant · danger) */
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "color"> {
   /** 모양 (Figma Variant) */
   variant?: ButtonVariant;
